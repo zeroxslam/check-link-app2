@@ -1,0 +1,306 @@
+package io.github.checklink.guard;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.role.RoleManager;
+import android.os.Build;
+import android.provider.Settings;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.graphics.Bitmap;
+import android.util.Patterns;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+import java.io.IOException;
+import java.util.regex.Matcher;
+import android.net.Uri;
+import android.os.Bundle;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.webkit.*;
+import org.json.JSONObject;
+import java.util.ArrayList;
+import java.util.Locale;
+
+public class MainActivity extends Activity {
+    private static final int REQ_MIC = 1, REQ_FILE = 2, REQ_ROLE = 3;
+    // الملف اللي في assets بيتعرض من العنوان الداخلي ده
+    private static final String HOST = "appassets.androidplatform.net";
+    private static final String HOME = "https://" + HOST + "/index.html";
+
+    private WebView web;
+    private TextToSpeech tts;
+    private boolean ttsReady;
+    private SpeechRecognizer stt;
+    private String pendingLang;
+    private ValueCallback<Uri[]> fileCallback;
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        web = new WebView(this);
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(0xFF030713);
+        root.addView(web);
+        // عشان المحتوى ما يدخلش تحت شريط الحالة أو الكيبورد
+        root.setOnApplyWindowInsetsListener((v, in) -> {
+            v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(),
+                    in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+            return in;
+        });
+        setContentView(root);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        web.addJavascriptInterface(new Bridge(), "CheckLinkNative");
+
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (!HOST.equals(u.getHost())) return null;
+                if (!"/index.html".equals(u.getPath()))
+                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+                try {
+                    return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
+                } catch (IOException e) {
+                    return null;
+                }
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (HOST.equals(u.getHost())) return false;
+                if ("about:blank".equals(u.toString())) { finish(); return true; } // زرار "ارجع للأمان"
+                // أي رابط خارجي يتفتح في متصفح تاني، وما يتحملش جوه التطبيق
+                openInBrowser(u);
+                if (isGate(v.getUrl())) finish();
+                return true;
+            }
+
+            @Override
+            public void onPageStarted(WebView v, String url, Bitmap icon) {
+                if ("about:blank".equals(url)) finish();
+            }
+        });
+
+        // ده اللي بيخلي زرار رفع الملفات وصورة الـ QR يفتحوا
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (fileCallback != null) fileCallback.onReceiveValue(null);
+                fileCallback = cb;
+                try {
+                    startActivityForResult(p.createIntent(), REQ_FILE);
+                } catch (Exception e) {
+                    fileCallback = null;
+                    return false;
+                }
+                return true;
+            }
+        });
+
+        tts = new TextToSpeech(this, status -> {
+            ttsReady = status == TextToSpeech.SUCCESS;
+            if (!ttsReady) return;
+            tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                @Override public void onStart(String id) {}
+                @Override public void onDone(String id) { if (id.equals("last")) js("__nTtsDone()"); }
+                @Override public void onError(String id) { js("__nTtsDone()"); }
+            });
+        });
+
+        handle(getIntent());
+        if (b == null && Intent.ACTION_MAIN.equals(getIntent().getAction())) askDefaultBrowser();
+    }
+
+    // أول مرة بس: نطلب من المستخدم يخلي التطبيق هو المتصفح الافتراضي عشان كل لينك يتفحص
+    private void askDefaultBrowser() {
+        if (getPreferences(MODE_PRIVATE).getBoolean("asked", false)) return;
+        getPreferences(MODE_PRIVATE).edit().putBoolean("asked", true).apply();
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                RoleManager rm = getSystemService(RoleManager.class);
+                if (rm != null && rm.isRoleAvailable(RoleManager.ROLE_BROWSER) && !rm.isRoleHeld(RoleManager.ROLE_BROWSER))
+                    startActivityForResult(rm.createRequestRoleIntent(RoleManager.ROLE_BROWSER), REQ_ROLE);
+            } else {
+                Toast.makeText(this, "اختار CheckLink AI كتطبيق المتصفح", Toast.LENGTH_LONG).show();
+                startActivity(new Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS));
+            }
+        } catch (Exception ignored) {}
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handle(intent);
+    }
+
+    // لو جاي رابط (ضغطة أو مشاركة) نفحصه، غير كده نفتح الصفحة الرئيسية
+    private void handle(Intent i) {
+        String link = null;
+        if (Intent.ACTION_VIEW.equals(i.getAction())) {
+            link = i.getDataString();
+        } else if (Intent.ACTION_SEND.equals(i.getAction())) {
+            String text = i.getStringExtra(Intent.EXTRA_TEXT);
+            if (text != null) {
+                Matcher m = Patterns.WEB_URL.matcher(text);
+                if (m.find()) {
+                    link = m.group();
+                    if (!link.regionMatches(true, 0, "http", 0, 4)) link = "https://" + link;
+                }
+            }
+            if (link == null) Toast.makeText(this, "مفيش رابط في النص ده", Toast.LENGTH_LONG).show();
+        }
+        if (link == null) web.loadUrl(HOME);
+        else web.loadUrl(HOME + "?ext=1&url=" + Uri.encode(link));
+    }
+
+    private boolean isGate(String url) {
+        return url != null && "1".equals(Uri.parse(url).getQueryParameter("ext"));
+    }
+
+    // لازم نحدد متصفح تاني بالاسم، وإلا لو التطبيق هو الافتراضي هيفتح نفسه
+    private void openInBrowser(Uri u) {
+        Intent view = new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE);
+        String scheme = u.getScheme();
+        if ("http".equals(scheme) || "https".equals(scheme)) {
+            Intent probe = new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com"))
+                    .addCategory(Intent.CATEGORY_BROWSABLE);
+            String chosen = null;
+            for (ResolveInfo r : getPackageManager().queryIntentActivities(probe, PackageManager.MATCH_ALL)) {
+                String p = r.activityInfo.packageName;
+                if (p.equals(getPackageName())) continue;
+                if (chosen == null || p.equals("com.android.chrome")) chosen = p;
+            }
+            if (chosen == null) {
+                Toast.makeText(this, "مفيش متصفح تاني على الموبايل", Toast.LENGTH_LONG).show();
+                return;
+            }
+            view.setPackage(chosen);
+        }
+        try { startActivity(view); } catch (Exception ignored) {}
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (!isGate(web.getUrl()) && web.canGoBack()) web.goBack();
+        else super.onBackPressed();
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req == REQ_FILE && fileCallback != null) {
+            fileCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
+            fileCallback = null;
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] results) {
+        super.onRequestPermissionsResult(req, perms, results);
+        if (req != REQ_MIC || pendingLang == null) return;
+        String lang = pendingLang;
+        pendingLang = null;
+        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startListening(lang);
+        else sttError("den");
+    }
+
+    private void js(String call) {
+        runOnUiThread(() -> web.evaluateJavascript("window." + call, null));
+    }
+
+    private void sttError(String code) {
+        js("__nSttErr('" + code + "')");
+        js("__nSttEnd()");
+    }
+
+    private void stopListening() {
+        if (stt != null) { stt.destroy(); stt = null; }
+    }
+
+    private void startListening(String lang) {
+        stopListening();
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) { sttError("svc"); return; }
+        stt = SpeechRecognizer.createSpeechRecognizer(this);
+        stt.setRecognitionListener(new RecognitionListener() {
+            private void result(Bundle b, boolean fin) {
+                ArrayList<String> l = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                if (l != null && !l.isEmpty())
+                    js("__nSttRes(" + JSONObject.quote(l.get(0)) + "," + fin + ")");
+            }
+            @Override public void onResults(Bundle b) { result(b, true); js("__nSttEnd()"); }
+            @Override public void onPartialResults(Bundle b) { result(b, false); }
+            @Override public void onError(int e) {
+                if (e == SpeechRecognizer.ERROR_NO_MATCH || e == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) js("__nSttEnd()");
+                else if (e == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) sttError("den");
+                else if (e == SpeechRecognizer.ERROR_AUDIO) sttError("nom");
+                else if (e == SpeechRecognizer.ERROR_RECOGNIZER_BUSY) sttError("busy");
+                else sttError("svc");
+            }
+            @Override public void onReadyForSpeech(Bundle b) {}
+            @Override public void onBeginningOfSpeech() {}
+            @Override public void onRmsChanged(float v) {}
+            @Override public void onBufferReceived(byte[] b) {}
+            @Override public void onEndOfSpeech() {}
+            @Override public void onEvent(int t, Bundle b) {}
+        });
+        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+        i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+        stt.startListening(i);
+    }
+
+    private class Bridge {
+        @JavascriptInterface
+        public void sttStart(String lang) {
+            runOnUiThread(() -> {
+                if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                    startListening(lang);
+                } else {
+                    pendingLang = lang;
+                    requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_MIC);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void sttStop() {
+            runOnUiThread(() -> { pendingLang = null; stopListening(); });
+        }
+
+        @JavascriptInterface
+        public void ttsSpeak(String text, String lang) {
+            runOnUiThread(() -> {
+                if (!ttsReady || tts.setLanguage(Locale.forLanguageTag(lang)) < 0) { js("__nTtsDone()"); return; }
+                int max = TextToSpeech.getMaxSpeechInputLength() - 1;
+                tts.stop();
+                for (int i = 0; i < text.length(); i += max) {
+                    int end = Math.min(text.length(), i + max);
+                    tts.speak(text.substring(i, end), i == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD,
+                            null, end == text.length() ? "last" : "part");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void ttsStop() {
+            runOnUiThread(() -> tts.stop());
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        stopListening();
+        if (tts != null) tts.shutdown();
+        super.onDestroy();
+    }
+}
