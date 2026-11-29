@@ -5299,14 +5299,14 @@ CL_I18N.tunnel = {
     const usDbBox = (title, rows) => '<div dir="ltr" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:8px 10px;margin-top:6px"><div style="color:#64748b;font-weight:700;margin-bottom:4px">' + title + '</div>' + rows + '</div>';
     // ===== v22: عمر الدومين (RDAP) + URLhaus. نتايج حقيقية من الـ Worker؛ أي فشل = "غير متاح" مش "نضيف" =====
     const CL_RH = {
-      ar: { rn: 'عمر الدومين (RDAP)', ru: 'URLhaus (روابط malware)', d0: 'اتسجل النهارده', d: '{n} يوم', m: '{n} شهر', y: '{n} سنة', vnew: 'جديد جداً، علامة خطر شائعة في الـ phishing', nw: 'جديد', old: 'دومين قديم (ده مش ضمان إن الرابط آمن)', reg: 'تاريخ التسجيل', rar: 'المسجّل', uf: 'موجود في قايمة URLhaus للـ malware', uc: 'مش موجود في URLhaus (ده مش ضمان إن الرابط آمن)', th: 'نوع التهديد', st: 'الحالة', ad: 'اتضاف', tg: 'الوسوم', lnk: 'افتح صفحة URLhaus', dom: 'الدومين' },
-      en: { rn: 'Domain age (RDAP)', ru: 'URLhaus (malware URLs)', d0: 'registered today', d: '{n} days', m: '{n} months', y: '{n} years', vnew: 'very new, a common phishing sign', nw: 'new', old: 'established domain (this does not guarantee the link is safe)', reg: 'Registered', rar: 'Registrar', uf: 'listed in the URLhaus malware database', uc: 'not in URLhaus (this does not guarantee the link is safe)', th: 'Threat', st: 'Status', ad: 'Added', tg: 'Tags', lnk: 'Open the URLhaus page', dom: 'Domain' },
-      de: { rn: 'Domain-Alter (RDAP)', ru: 'URLhaus (Malware-URLs)', d0: 'heute registriert', d: '{n} Tage', m: '{n} Monate', y: '{n} Jahre', vnew: 'sehr neu, ein häufiges Phishing-Zeichen', nw: 'neu', old: 'etablierte Domain (keine Garantie, dass der Link sicher ist)', reg: 'Registriert', rar: 'Registrar', uf: 'in der URLhaus-Malware-Datenbank gelistet', uc: 'nicht in URLhaus (keine Garantie, dass der Link sicher ist)', th: 'Bedrohung', st: 'Status', ad: 'Hinzugefügt', tg: 'Tags', lnk: 'URLhaus-Seite öffnen', dom: 'Domain' },
-      it: { rn: 'Età del dominio (RDAP)', ru: 'URLhaus (URL malware)', d0: 'registrato oggi', d: '{n} giorni', m: '{n} mesi', y: '{n} anni', vnew: 'molto recente, un segnale comune di phishing', nw: 'recente', old: 'dominio consolidato (non garantisce che il link sia sicuro)', reg: 'Registrato', rar: 'Registrar', uf: 'presente nel database malware di URLhaus', uc: 'non presente in URLhaus (non garantisce che il link sia sicuro)', th: 'Minaccia', st: 'Stato', ad: 'Aggiunto', tg: 'Tag', lnk: 'Apri la pagina URLhaus', dom: 'Dominio' },
-      es: { rn: 'Antigüedad del dominio (RDAP)', ru: 'URLhaus (URL de malware)', d0: 'registrado hoy', d: '{n} días', m: '{n} meses', y: '{n} años', vnew: 'muy nuevo, señal común de phishing', nw: 'nuevo', old: 'dominio consolidado (no garantiza que el enlace sea seguro)', reg: 'Registrado', rar: 'Registrador', uf: 'figura en la base de datos de malware de URLhaus', uc: 'no está en URLhaus (no garantiza que el enlace sea seguro)', th: 'Amenaza', st: 'Estado', ad: 'Añadido', tg: 'Etiquetas', lnk: 'Abrir la página de URLhaus', dom: 'Dominio' },
-      fr: { rn: 'Âge du domaine (RDAP)', ru: 'URLhaus (URL de malware)', d0: 'enregistré aujourd’hui', d: '{n} jours', m: '{n} mois', y: '{n} ans', vnew: 'très récent, signe fréquent de phishing', nw: 'récent', old: 'domaine ancien (ne garantit pas que le lien est sûr)', reg: 'Enregistré', rar: 'Bureau d’enregistrement', uf: 'présent dans la base de malwares URLhaus', uc: 'absent d’URLhaus (ne garantit pas que le lien est sûr)', th: 'Menace', st: 'Statut', ad: 'Ajouté', tg: 'Étiquettes', lnk: 'Ouvrir la page URLhaus', dom: 'Domaine' },
-      zh: { rn: '域名年龄 (RDAP)', ru: 'URLhaus（恶意软件链接）', d0: '今天注册', d: '{n} 天', m: '{n} 个月', y: '{n} 年', vnew: '非常新，常见的钓鱼迹象', nw: '较新', old: '老域名（不代表链接一定安全）', reg: '注册时间', rar: '注册商', uf: '已收录于 URLhaus 恶意软件数据库', uc: '不在 URLhaus 中（不代表链接一定安全）', th: '威胁', st: '状态', ad: '收录时间', tg: '标签', lnk: '打开 URLhaus 页面', dom: '域名' },
-      hi: { rn: 'डोमेन की उम्र (RDAP)', ru: 'URLhaus (मैलवेयर URL)', d0: 'आज ही रजिस्टर हुआ', d: '{n} दिन', m: '{n} महीने', y: '{n} साल', vnew: 'बहुत नया, फ़िशिंग का आम संकेत', nw: 'नया', old: 'पुराना डोमेन (इसका मतलब यह नहीं कि लिंक सुरक्षित है)', reg: 'रजिस्टर हुआ', rar: 'रजिस्ट्रार', uf: 'URLhaus मैलवेयर डेटाबेस में दर्ज है', uc: 'URLhaus में नहीं है (इसका मतलब यह नहीं कि लिंक सुरक्षित है)', th: 'ख़तरा', st: 'स्थिति', ad: 'जोड़ा गया', tg: 'टैग', lnk: 'URLhaus पेज खोलें', dom: 'डोमेन' }
+      ar: { rn: 'عمر الدومين (RDAP)', ru: 'URLhaus (روابط malware)', d0: 'اتسجل النهارده', d: '{n} يوم', m: '{n} شهر', y: '{n} سنة', vnew: 'جديد جداً، علامة خطر شائعة في الـ phishing', nw: 'جديد', old: 'دومين قديم (ده مش ضمان إن الرابط آمن)', reg: 'تاريخ التسجيل', rar: 'المسجّل', uf: 'موجود في قايمة URLhaus للـ malware', uo: 'اتبلّغ عنه في URLhaus قبل كده كموزّع malware، بس مش شغال دلوقتي', uc: 'مش موجود في URLhaus (ده مش ضمان إن الرابط آمن)', th: 'نوع التهديد', st: 'الحالة', ad: 'اتضاف', tg: 'الوسوم', lnk: 'افتح صفحة URLhaus', dom: 'الدومين' },
+      en: { rn: 'Domain age (RDAP)', ru: 'URLhaus (malware URLs)', d0: 'registered today', d: '{n} days', m: '{n} months', y: '{n} years', vnew: 'very new, a common phishing sign', nw: 'new', old: 'established domain (this does not guarantee the link is safe)', reg: 'Registered', rar: 'Registrar', uf: 'listed in the URLhaus malware database', uo: 'reported to URLhaus before as distributing malware, not active now', uc: 'not in URLhaus (this does not guarantee the link is safe)', th: 'Threat', st: 'Status', ad: 'Added', tg: 'Tags', lnk: 'Open the URLhaus page', dom: 'Domain' },
+      de: { rn: 'Domain-Alter (RDAP)', ru: 'URLhaus (Malware-URLs)', d0: 'heute registriert', d: '{n} Tage', m: '{n} Monate', y: '{n} Jahre', vnew: 'sehr neu, ein häufiges Phishing-Zeichen', nw: 'neu', old: 'etablierte Domain (keine Garantie, dass der Link sicher ist)', reg: 'Registriert', rar: 'Registrar', uf: 'in der URLhaus-Malware-Datenbank gelistet', uo: 'früher bei URLhaus als Malware-Verteiler gemeldet, derzeit nicht aktiv', uc: 'nicht in URLhaus (keine Garantie, dass der Link sicher ist)', th: 'Bedrohung', st: 'Status', ad: 'Hinzugefügt', tg: 'Tags', lnk: 'URLhaus-Seite öffnen', dom: 'Domain' },
+      it: { rn: 'Età del dominio (RDAP)', ru: 'URLhaus (URL malware)', d0: 'registrato oggi', d: '{n} giorni', m: '{n} mesi', y: '{n} anni', vnew: 'molto recente, un segnale comune di phishing', nw: 'recente', old: 'dominio consolidato (non garantisce che il link sia sicuro)', reg: 'Registrato', rar: 'Registrar', uf: 'presente nel database malware di URLhaus', uo: 'segnalato in passato su URLhaus come distributore di malware, ora non attivo', uc: 'non presente in URLhaus (non garantisce che il link sia sicuro)', th: 'Minaccia', st: 'Stato', ad: 'Aggiunto', tg: 'Tag', lnk: 'Apri la pagina URLhaus', dom: 'Dominio' },
+      es: { rn: 'Antigüedad del dominio (RDAP)', ru: 'URLhaus (URL de malware)', d0: 'registrado hoy', d: '{n} días', m: '{n} meses', y: '{n} años', vnew: 'muy nuevo, señal común de phishing', nw: 'nuevo', old: 'dominio consolidado (no garantiza que el enlace sea seguro)', reg: 'Registrado', rar: 'Registrador', uf: 'figura en la base de datos de malware de URLhaus', uo: 'reportado antes en URLhaus como distribuidor de malware, ahora inactivo', uc: 'no está en URLhaus (no garantiza que el enlace sea seguro)', th: 'Amenaza', st: 'Estado', ad: 'Añadido', tg: 'Etiquetas', lnk: 'Abrir la página de URLhaus', dom: 'Dominio' },
+      fr: { rn: 'Âge du domaine (RDAP)', ru: 'URLhaus (URL de malware)', d0: 'enregistré aujourd’hui', d: '{n} jours', m: '{n} mois', y: '{n} ans', vnew: 'très récent, signe fréquent de phishing', nw: 'récent', old: 'domaine ancien (ne garantit pas que le lien est sûr)', reg: 'Enregistré', rar: 'Bureau d’enregistrement', uf: 'présent dans la base de malwares URLhaus', uo: 'signalé auparavant sur URLhaus comme diffuseur de malwares, inactif actuellement', uc: 'absent d’URLhaus (ne garantit pas que le lien est sûr)', th: 'Menace', st: 'Statut', ad: 'Ajouté', tg: 'Étiquettes', lnk: 'Ouvrir la page URLhaus', dom: 'Domaine' },
+      zh: { rn: '域名年龄 (RDAP)', ru: 'URLhaus（恶意软件链接）', d0: '今天注册', d: '{n} 天', m: '{n} 个月', y: '{n} 年', vnew: '非常新，常见的钓鱼迹象', nw: '较新', old: '老域名（不代表链接一定安全）', reg: '注册时间', rar: '注册商', uf: '已收录于 URLhaus 恶意软件数据库', uo: '曾在 URLhaus 被报告传播恶意软件，目前未活动', uc: '不在 URLhaus 中（不代表链接一定安全）', th: '威胁', st: '状态', ad: '收录时间', tg: '标签', lnk: '打开 URLhaus 页面', dom: '域名' },
+      hi: { rn: 'डोमेन की उम्र (RDAP)', ru: 'URLhaus (मैलवेयर URL)', d0: 'आज ही रजिस्टर हुआ', d: '{n} दिन', m: '{n} महीने', y: '{n} साल', vnew: 'बहुत नया, फ़िशिंग का आम संकेत', nw: 'नया', old: 'पुराना डोमेन (इसका मतलब यह नहीं कि लिंक सुरक्षित है)', reg: 'रजिस्टर हुआ', rar: 'रजिस्ट्रार', uf: 'URLhaus मैलवेयर डेटाबेस में दर्ज है', uo: 'पहले URLhaus पर मैलवेयर फैलाने के लिए रिपोर्ट हुआ था, अभी सक्रिय नहीं है', uc: 'URLhaus में नहीं है (इसका मतलब यह नहीं कि लिंक सुरक्षित है)', th: 'ख़तरा', st: 'स्थिति', ad: 'जोड़ा गया', tg: 'टैग', lnk: 'URLhaus पेज खोलें', dom: 'डोमेन' }
     };
     const clRH = () => CL_RH[document.documentElement.lang || 'ar'] || CL_RH.en;
     const clAgeTxt = (R, days) => days < 1 ? R.d0 : days < 60 ? R.d.replace('{n}', days) : days < 730 ? R.m.replace('{n}', Math.floor(days / 30)) : R.y.replace('{n}', Math.floor(days / 365));
@@ -5339,13 +5339,15 @@ CL_I18N.tunnel = {
       if (!u || typeof u !== 'object') inner = srcRowHtml(R.ru, '#9ca3af', S.uN);
       else if (u.ok === false) inner = srcRowHtml(R.ru, '#9ca3af', clNoKey(u.error) ? S.uK : S.uF + (u.error ? ' (' + vtEsc(String(u.error).slice(0, 60)) + ')' : ''));
       else if (u.status === 'found') {
-        let rows = usDbRow(S.xsrc, 'urlhaus-api.abuse.ch', '#e2e8f0') + usDbRow(S.xq, 'POST /v1/url/', '#e2e8f0') + usDbRow(S.xres, '<span style="color:#f87171;font-weight:700">' + vtEsc(R.uf) + '</span>', '#f87171');
-        if (u.threat) rows += usDbRow(R.th, vtEsc(u.threat), '#f87171');
+        const off = String(u.urlStatus || '').toLowerCase() === 'offline';
+        const uCol = off ? '#fbbf24' : '#f87171';
+        let rows = usDbRow(S.xsrc, 'urlhaus-api.abuse.ch', '#e2e8f0') + usDbRow(S.xq, 'POST /v1/url/', '#e2e8f0') + usDbRow(S.xres, '<span style="color:' + uCol + ';font-weight:700">' + vtEsc(off ? R.uo : R.uf) + '</span>', uCol);
+        if (u.threat) rows += usDbRow(R.th, vtEsc(u.threat), uCol);
         if (u.urlStatus) rows += usDbRow(R.st, vtEsc(u.urlStatus), '#e2e8f0');
         if (u.dateAdded) rows += usDbRow(R.ad, vtEsc(u.dateAdded), '#e2e8f0');
         if (u.tags && u.tags.length) rows += usDbRow(R.tg, vtEsc(u.tags.join(', ')), '#e2e8f0');
         const link = typeof u.resultUrl === 'string' && /^https:\/\/urlhaus\.abuse\.ch\//.test(u.resultUrl) ? '<div style="margin-top:6px"><a href="' + vtEsc(u.resultUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;font-weight:700">' + R.lnk + '</a></div>' : '';
-        inner = srcRowHtml(R.ru, '#f87171', '⚠ ' + R.uf) + usDbBox('urlhaus / url lookup', rows) + link;
+        inner = srcRowHtml(R.ru, uCol, '⚠ ' + (off ? R.uo : R.uf)) + usDbBox('urlhaus / url lookup', rows) + link;
       } else {
         const rows = usDbRow(S.xsrc, 'urlhaus-api.abuse.ch', '#e2e8f0') + usDbRow(S.xq, 'POST /v1/url/', '#e2e8f0') + usDbRow(S.xres, '<span style="color:#34d399;font-weight:700">' + vtEsc(S.xnr) + '</span>', '#34d399');
         inner = srcRowHtml(R.ru, '#34d399', R.uc) + usDbBox('urlhaus / url lookup', rows);
@@ -5353,6 +5355,8 @@ CL_I18N.tunnel = {
       return '<div data-uh-block>' + inner + '</div>';
     };
     window.__uhFound = vt => !!(vt && vt.urlhaus && vt.urlhaus.ok !== false && vt.urlhaus.status === 'found');
+    window.__uhOffline = vt => !!(window.__uhFound(vt) && String(vt.urlhaus.urlStatus || '').toLowerCase() === 'offline');
+    window.__uhActive = vt => !!(window.__uhFound(vt) && !window.__uhOffline(vt));
     window.__rdapYoung = vt => !!(vt && vt.rdap && vt.rdap.ok !== false && typeof vt.rdap.ageDays === 'number' && vt.rdap.ageDays < 30);
     const usTog = S => ' · <a href="#" data-us-toggle style="color:#7dd3fc;text-decoration:underline;font-weight:700">' + S.xsh + '</a>';
     const usOpen = (S, u) => (typeof u.resultUrl === 'string' && /^https:\/\/urlscan\.io\//.test(u.resultUrl)) ? '<div style="margin-top:8px"><a href="' + vtEsc(u.resultUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;font-weight:700">' + S.vopen + '</a></div>' : '';
@@ -5496,7 +5500,7 @@ CL_I18N.tunnel = {
       if (!(m > 0 || s > 0)) return 'none';
       if (m >= 3) return 'strong';
       if (vt.gsb && vt.gsb.ok !== false && vt.gsb.status === 'found') return 'strong';
-      if (window.__uhFound && window.__uhFound(vt)) return 'strong';
+      if (window.__uhActive && window.__uhActive(vt)) return 'strong';
       const u = vt.urlscan;
       if (u && u.ok !== false && u.status === 'done' && u.malicious) return 'strong';
       if ((Number(local) || 0) >= 50) return 'strong';
@@ -5529,8 +5533,9 @@ CL_I18N.tunnel = {
       // tier === 'discount': محركين أو أقل، وجوجل نضيف، وOTX شايفه موقع معروف، والمحلي نضيف: نكمّل الحكم العادي (صف VirusTotal لسه ظاهر بنتيجته الحقيقية)
       // جوجل سيف براوزنج مصنّف الرابط = تهديد مؤكد (ده نفس الحكم اللي كروم بيمنع بسببه)، فالنتيجة خطر حتى لو باقي المصادر مالقتش حاجة
       if (vt && vt.gsb && vt.gsb.ok !== false && vt.gsb.status === 'found') return { level: 'danger', score: Math.max(local, 60), gsbBad: true };
-      if (window.__uhFound && window.__uhFound(vt)) return { level: 'danger', score: Math.max(local, 60), uhBad: true };
+      if (window.__uhActive && window.__uhActive(vt)) return { level: 'danger', score: Math.max(local, 60), uhBad: true };
       if (local >= 50) return { level: 'danger', score: local };
+      if (window.__uhOffline && window.__uhOffline(vt)) return { level: 'warn', score: Math.max(local, 35), uhOld: true };
       if (window.__rdapYoung && window.__rdapYoung(vt)) return { level: 'warn', score: Math.max(local, 35), ageBad: true };
       if (pending) return { level: local >= 25 ? 'warn' : 'pending', score: local };
       if (real) return { level: band(local), score: local };      // VirusTotal ردّ ومالقاش حاجة + المحلي نضيف = آمن
@@ -5561,6 +5566,7 @@ CL_I18N.tunnel = {
         const reasons = (heuristics.findings || []).map(f => String(f).replace(/<[^>]*>/g, '').trim()).filter(Boolean).slice(0, 3);
         if (A.vtBad) { try { const S = window.__clVTS; if (S && S.vt && window.__vtLine) reasons.unshift(String(window.__vtLine(S.vt)).replace(/<[^>]*>/g, '').trim()); } catch (e) {} }
         if (A.uhBad) { try { reasons.unshift('URLhaus: ' + clRH().uf); } catch (e) {} }
+        if (A.uhOld) { try { reasons.unshift('URLhaus: ' + clRH().uo); } catch (e) {} }
         if (A.ageBad) { try { const Rr = clRH(); reasons.unshift(Rr.rn + ': ' + clAgeTxt(Rr, window.__clVTS.vt.rdap.ageDays) + ' (' + Rr.vnew + ')'); } catch (e) {} }
         if (A.gsbBad) { try { const GG = CL_GSB[document.documentElement.lang || 'ar'] || CL_GSB.en; reasons.unshift('Google Safe Browsing: ' + GG.gb); } catch (e) {} }
         if (reasons.length) {
