@@ -209,7 +209,7 @@
   }
   img, svg, video, canvas, audio, iframe, embed, object {
     display: block;
-    vertical-align: middle;
+    
   }
   img, video {
     max-width: 100%;
@@ -4800,7 +4800,7 @@ CL_I18N.tunnel = {
 
       const heuristics = runAdvancedHeuristics(parsedUrl);
       const localSnap = Object.assign({}, heuristics);
-      // حالة المصادر الخارجية: لحد ما VirusTotal وOTX وurlscan يردّوا (أو يفشلوا) الحكم "قيد الفحص" مش "آمن"
+      // حالة المصادر الخارجية: لحد ما VirusTotal وOTX وurlscan وجوجل سيف براوزنج يردّوا (أو يفشلوا) الحكم "قيد الفحص" مش "آمن"
       const clS = window.__clVTS = { seq: mySeq, pending: !heuristics.trusted, vt: null, t0: Date.now() };
       if (window.__clTick) clearInterval(window.__clTick);
       window.__clTick = setInterval(() => {
@@ -5044,7 +5044,8 @@ CL_I18N.tunnel = {
     const CL_VT_ENDPOINT = "https://flat-lake-493c.elmarakbyeyad.workers.dev";
     try { window.__clTtsBase = CL_VT_ENDPOINT; } catch (e) {}
     window.__vtQuery = async function (body) {
-      const key = 'clvt4:' + (body.type === 'url' ? body.url : body.hash);
+      // clvt5: مفاتيح كاش جديدة لأن الردود المتخزنة القديمة مفيهاش خانة Google Safe Browsing
+      const key = 'clvt5:' + (body.type === 'url' ? body.url : body.hash);
       try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && c.v && c.v.found && c.v.total > 0 && Date.now() - c.t < 86400000) return c.v; } catch (e) {}
       // أول فحص لرابط جديد بياخد الـ Worker حوالي 25 ثانية (بيسأل VirusTotal ويبعت للتحليل ويسأل تاني + urlscan)، فالسقف 35 ثانية
       const attempt = (cap) => {
@@ -5053,7 +5054,9 @@ CL_I18N.tunnel = {
           try {
             const r = await fetch(CL_VT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
             const d = await r.json();
-            const settled = !(d && d.otx && d.otx.ok === false);
+            // ما نخزنش في الكاش رد فيه مصدر واقع بخطأ مؤقت (مشغول/فشل)، عشان الصف الجديد ما يفضلش "فشل" 24 ساعة. مفتاح جوجل لسه مش متسطّب (no key) ما يمنعش الكاش.
+            const gsbBad = d && d.gsb && d.gsb.ok === false && d.gsb.error !== 'no key';
+            const settled = !(d && d.otx && d.otx.ok === false) && !gsbBad;
             if (d && d.ok && d.found && d.total > 0 && settled && d.urlscan) { try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: d })); } catch (e) {} }
             return d && d.ok ? d : { ok: false, error: (d && d.error) || ('HTTP ' + r.status), otx: d && d.otx };
           } catch (e) { return { ok: false, error: String((e && e.message) || e).slice(0, 60) }; }
@@ -5213,6 +5216,45 @@ CL_I18N.tunnel = {
         uH: 'थ्रेट रिपोर्ट में इस लिंक का ज़िक्र है', uC: 'किसी थ्रेट रिपोर्ट में नहीं दिखा (इसका मतलब यह नहीं कि लिंक सुरक्षित है)', uD: 'समुदाय का थ्रेट-इंटेल डेटा, स्कैनर का निर्णय नहीं', uK: 'कॉन्फ़िगर नहीं: सर्वर पर API कुंजी नहीं है', uF: 'जाँच विफल रही', uN: 'इस स्रोत से कोई उत्तर नहीं',
         vd: 'OTX सत्यापन नोट्स', nm: 'रिपोर्ट', open: 'OTX पेज खोलें', xsh: "डेटा दिखाएँ", xhd: "डेटा छिपाएँ", xtot: "कुल थ्रेट रिपोर्ट", xdt: "तारीख", xtg: "टैग", xid: "आईडी", xfp: "OTX ने इस लिंक को संभावित फ़ॉल्स पॉज़िटिव बताया है।", xnf: "यह लिंक OTX डेटाबेस में नहीं है", xsrc:"स्रोत", xind:"इंडिकेटर", xq:"क्वेरी", xres:"नतीजा", xnr:"कोई रिकॉर्ड नहीं", xrep:"रिपोर्ट", vname:"urlscan.io", vwait:"स्कैन चल रहा है…", vnone:"urlscan पर इस लिंक का पुराना स्कैन नहीं", vclean:"स्कैन में कुछ भी ख़तरनाक नहीं मिला", vscore:"स्कोर", vcats:"श्रेणियाँ", vbrands:"ब्रांड", vserver:"सर्वर", vcountry:"देश", vtitle:"पेज शीर्षक", vshot:"स्क्रीनशॉट", vopen:"urlscan परिणाम खोलें", verr:"urlscan स्कैन विफल", vnew:"urlscan खाता नया है — ये पुराने स्कैन हैं", vreqs:"ख़तरनाक रिक्वेस्ट", vdb:"डेटाबेस में पुराने स्कैन", xnn: "रिपोर्ट का कोई विवरण उपलब्ध नहीं।", xmore: "सिर्फ़ पहली {n} रिपोर्ट दिखाई जा रही हैं।" }
     };
+    // ===== Google Safe Browsing (بيرجع من نفس رد الـ Worker، المفتاح GSB_API_KEY على السيرفر) =====
+    const CL_GSB = {
+      ar: { gb: 'جوجل مصنّفة الرابط ده خطر', gc: 'الرابط مش في قوائم جوجل للتهديدات (ده مش ضمان إنه آمن)', gc0: 'مفيش تطابق', gt: { MALWARE: 'برمجية خبيثة', SOCIAL_ENGINEERING: 'تصيّد / خداع', UNWANTED_SOFTWARE: 'برنامج غير مرغوب فيه', POTENTIALLY_HARMFUL_APPLICATION: 'تطبيق ضار محتمل' } },
+      en: { gb: 'Google lists this link as dangerous', gc: 'not in Google\'s threat lists (this does not guarantee the link is safe)', gc0: 'no match', gt: { MALWARE: 'Malware', SOCIAL_ENGINEERING: 'Phishing / social engineering', UNWANTED_SOFTWARE: 'Unwanted software', POTENTIALLY_HARMFUL_APPLICATION: 'Potentially harmful application' } },
+      de: { gb: 'Google stuft diesen Link als gefährlich ein', gc: 'nicht in Googles Bedrohungslisten (keine Garantie, dass der Link sicher ist)', gc0: 'kein Treffer', gt: { MALWARE: 'Schadsoftware', SOCIAL_ENGINEERING: 'Phishing / Social Engineering', UNWANTED_SOFTWARE: 'Unerwünschte Software', POTENTIALLY_HARMFUL_APPLICATION: 'Potenziell schädliche App' } },
+      it: { gb: 'Google segnala questo link come pericoloso', gc: 'non presente nelle liste di minacce di Google (non garantisce che il link sia sicuro)', gc0: 'nessuna corrispondenza', gt: { MALWARE: 'Malware', SOCIAL_ENGINEERING: 'Phishing / ingegneria sociale', UNWANTED_SOFTWARE: 'Software indesiderato', POTENTIALLY_HARMFUL_APPLICATION: 'App potenzialmente dannosa' } },
+      es: { gb: 'Google marca este enlace como peligroso', gc: 'no está en las listas de amenazas de Google (no garantiza que el enlace sea seguro)', gc0: 'sin coincidencias', gt: { MALWARE: 'Malware', SOCIAL_ENGINEERING: 'Phishing / ingeniería social', UNWANTED_SOFTWARE: 'Software no deseado', POTENTIALLY_HARMFUL_APPLICATION: 'Aplicación potencialmente dañina' } },
+      fr: { gb: 'Google signale ce lien comme dangereux', gc: 'absent des listes de menaces de Google (ne garantit pas que le lien est sûr)', gc0: 'aucune correspondance', gt: { MALWARE: 'Logiciel malveillant', SOCIAL_ENGINEERING: 'Hameçonnage / ingénierie sociale', UNWANTED_SOFTWARE: 'Logiciel indésirable', POTENTIALLY_HARMFUL_APPLICATION: 'Application potentiellement nuisible' } },
+      zh: { gb: 'Google 将该链接列为危险链接', gc: '不在 Google 的威胁列表中（不代表链接一定安全）', gc0: '无匹配', gt: { MALWARE: '恶意软件', SOCIAL_ENGINEERING: '钓鱼 / 社交工程', UNWANTED_SOFTWARE: '垃圾软件', POTENTIALLY_HARMFUL_APPLICATION: '潜在有害应用' } },
+      hi: { gb: 'Google ने इस लिंक को ख़तरनाक बताया है', gc: 'Google की थ्रेट सूचियों में नहीं है (इसका मतलब यह नहीं कि लिंक सुरक्षित है)', gc0: 'कोई मिलान नहीं', gt: { MALWARE: 'मैलवेयर', SOCIAL_ENGINEERING: 'फ़िशिंग / सोशल इंजीनियरिंग', UNWANTED_SOFTWARE: 'अनचाहा सॉफ़्टवेयर', POTENTIALLY_HARMFUL_APPLICATION: 'संभावित हानिकारक ऐप' } }
+    };
+    const gsTog = S => ' · <a href="#" data-gs-toggle style="color:#7dd3fc;text-decoration:underline;font-weight:700">' + S.xsh + '</a>';
+    window.__gsbPanel = function (S, G, g) {
+      const dd = (document.documentElement.lang || 'ar') === 'ar' ? 'rtl' : 'ltr';
+      let rows = '';
+      rows += usDbRow(S.xsrc, 'safebrowsing.googleapis.com', '#e2e8f0');
+      if (g.url) rows += usDbRow(S.xind, vtEsc(String(g.url).length > 72 ? String(g.url).slice(0, 72) + '…' : String(g.url)), '#e2e8f0');
+      rows += usDbRow(S.xq, 'threatMatches:find', '#e2e8f0');
+      if (g.status === 'found') rows += usDbRow(S.xres, '<span style="color:#f87171;font-weight:700">' + (g.matches && g.matches.length ? g.matches.map(t => vtEsc(G.gt[t] || t)).join(' · ') : vtEsc(G.gb)) + '</span>', '#f87171');
+      else rows += usDbRow(S.xres, '<span style="color:#34d399;font-weight:700">' + vtEsc(G.gc0) + '</span>', '#34d399');
+      let h = '<div data-gs-panel dir="' + dd + '" style="display:none;margin-top:8px;padding:12px;border:1px solid rgba(148,163,184,.25);border-radius:12px;background:rgba(2,6,23,.55);font-size:12px;line-height:1.7">';
+      h += usDbBox('google safe browsing / lookup v4', rows);
+      h += '<div dir="ltr" style="margin-top:6px;color:#64748b;font-size:11px">Advisory provided by Google</div>';
+      return h + '</div>';
+    };
+    window.__gsbRow = function (vt) {
+      const S = CL_SRC[document.documentElement.lang || 'ar'] || CL_SRC.en;
+      const G = CL_GSB[document.documentElement.lang || 'ar'] || CL_GSB.en;
+      const g = vt && vt.gsb;
+      const rowHtml = (color, text, extra) => '<div style="padding:6px 4px;border-bottom:1px solid rgba(148,163,184,.12)" dir="auto"><b>Google Safe Browsing</b>: <span style="color:' + color + '">' + text + '</span>' + (extra || '') + '</div>';
+      let inner;
+      // أي فشل = "غير متاح/الفحص فشل" — أبداً "نظيف"
+      if (!g || typeof g !== 'object') inner = rowHtml('#9ca3af', S.uN);
+      else if (g.ok === false) inner = rowHtml('#9ca3af', clNoKey(g.error) ? S.uK : S.uF + (g.error ? ' (' + vtEsc(String(g.error).slice(0, 60)) + ')' : ''));
+      else if (g.status === 'found') inner = rowHtml('#f87171', '⚠ ' + G.gb + (g.matches && g.matches.length ? ': <span dir="ltr">' + g.matches.map(t => vtEsc(G.gt[t] || t)).join(' · ') + '</span>' : ''), gsTog(S));
+      else inner = rowHtml('#34d399', G.gc, gsTog(S));
+      const attr = (g && g.ok !== false) ? '<div dir="ltr" style="color:#64748b;font-size:11px;margin-top:2px">Advisory provided by Google</div>' : '';
+      return '<div id="cl-gs-block">' + inner + (g && g.ok !== false ? window.__gsbPanel(S, G, g) : '') + attr + '</div>';
+    };
     const clNoKey = e => /key|not.?config|unconfig|missing/i.test(String(e || ''));
     const otxTog = S => ' · <a href="#" data-otx-toggle style="color:#7dd3fc;text-decoration:underline;font-weight:700">' + S.xsh + '</a>';
     const otxPanel = (S, u) => {
@@ -5255,6 +5297,63 @@ CL_I18N.tunnel = {
     };
     const usDbRow = (k, v, color, soft) => '<div style="display:flex;gap:12px;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(148,163,184,.10)"><span dir="auto" style="color:#94a3b8;white-space:nowrap;flex:0 0 auto">' + vtEsc(k) + '</span><span dir="ltr" style="color:' + color + (soft ? ';word-break:normal;overflow-wrap:anywhere' : ';word-break:break-all') + ';text-align:right">' + v + '</span></div>';
     const usDbBox = (title, rows) => '<div dir="ltr" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:8px 10px;margin-top:6px"><div style="color:#64748b;font-weight:700;margin-bottom:4px">' + title + '</div>' + rows + '</div>';
+    // ===== v22: عمر الدومين (RDAP) + URLhaus. نتايج حقيقية من الـ Worker؛ أي فشل = "غير متاح" مش "نضيف" =====
+    const CL_RH = {
+      ar: { rn: 'عمر الدومين (RDAP)', ru: 'URLhaus (روابط malware)', d0: 'اتسجل النهارده', d: '{n} يوم', m: '{n} شهر', y: '{n} سنة', vnew: 'جديد جداً، علامة خطر شائعة في الـ phishing', nw: 'جديد', old: 'دومين قديم (ده مش ضمان إن الرابط آمن)', reg: 'تاريخ التسجيل', rar: 'المسجّل', uf: 'موجود في قايمة URLhaus للـ malware', uc: 'مش موجود في URLhaus (ده مش ضمان إن الرابط آمن)', th: 'نوع التهديد', st: 'الحالة', ad: 'اتضاف', tg: 'الوسوم', lnk: 'افتح صفحة URLhaus', dom: 'الدومين' },
+      en: { rn: 'Domain age (RDAP)', ru: 'URLhaus (malware URLs)', d0: 'registered today', d: '{n} days', m: '{n} months', y: '{n} years', vnew: 'very new, a common phishing sign', nw: 'new', old: 'established domain (this does not guarantee the link is safe)', reg: 'Registered', rar: 'Registrar', uf: 'listed in the URLhaus malware database', uc: 'not in URLhaus (this does not guarantee the link is safe)', th: 'Threat', st: 'Status', ad: 'Added', tg: 'Tags', lnk: 'Open the URLhaus page', dom: 'Domain' },
+      de: { rn: 'Domain-Alter (RDAP)', ru: 'URLhaus (Malware-URLs)', d0: 'heute registriert', d: '{n} Tage', m: '{n} Monate', y: '{n} Jahre', vnew: 'sehr neu, ein häufiges Phishing-Zeichen', nw: 'neu', old: 'etablierte Domain (keine Garantie, dass der Link sicher ist)', reg: 'Registriert', rar: 'Registrar', uf: 'in der URLhaus-Malware-Datenbank gelistet', uc: 'nicht in URLhaus (keine Garantie, dass der Link sicher ist)', th: 'Bedrohung', st: 'Status', ad: 'Hinzugefügt', tg: 'Tags', lnk: 'URLhaus-Seite öffnen', dom: 'Domain' },
+      it: { rn: 'Età del dominio (RDAP)', ru: 'URLhaus (URL malware)', d0: 'registrato oggi', d: '{n} giorni', m: '{n} mesi', y: '{n} anni', vnew: 'molto recente, un segnale comune di phishing', nw: 'recente', old: 'dominio consolidato (non garantisce che il link sia sicuro)', reg: 'Registrato', rar: 'Registrar', uf: 'presente nel database malware di URLhaus', uc: 'non presente in URLhaus (non garantisce che il link sia sicuro)', th: 'Minaccia', st: 'Stato', ad: 'Aggiunto', tg: 'Tag', lnk: 'Apri la pagina URLhaus', dom: 'Dominio' },
+      es: { rn: 'Antigüedad del dominio (RDAP)', ru: 'URLhaus (URL de malware)', d0: 'registrado hoy', d: '{n} días', m: '{n} meses', y: '{n} años', vnew: 'muy nuevo, señal común de phishing', nw: 'nuevo', old: 'dominio consolidado (no garantiza que el enlace sea seguro)', reg: 'Registrado', rar: 'Registrador', uf: 'figura en la base de datos de malware de URLhaus', uc: 'no está en URLhaus (no garantiza que el enlace sea seguro)', th: 'Amenaza', st: 'Estado', ad: 'Añadido', tg: 'Etiquetas', lnk: 'Abrir la página de URLhaus', dom: 'Dominio' },
+      fr: { rn: 'Âge du domaine (RDAP)', ru: 'URLhaus (URL de malware)', d0: 'enregistré aujourd’hui', d: '{n} jours', m: '{n} mois', y: '{n} ans', vnew: 'très récent, signe fréquent de phishing', nw: 'récent', old: 'domaine ancien (ne garantit pas que le lien est sûr)', reg: 'Enregistré', rar: 'Bureau d’enregistrement', uf: 'présent dans la base de malwares URLhaus', uc: 'absent d’URLhaus (ne garantit pas que le lien est sûr)', th: 'Menace', st: 'Statut', ad: 'Ajouté', tg: 'Étiquettes', lnk: 'Ouvrir la page URLhaus', dom: 'Domaine' },
+      zh: { rn: '域名年龄 (RDAP)', ru: 'URLhaus（恶意软件链接）', d0: '今天注册', d: '{n} 天', m: '{n} 个月', y: '{n} 年', vnew: '非常新，常见的钓鱼迹象', nw: '较新', old: '老域名（不代表链接一定安全）', reg: '注册时间', rar: '注册商', uf: '已收录于 URLhaus 恶意软件数据库', uc: '不在 URLhaus 中（不代表链接一定安全）', th: '威胁', st: '状态', ad: '收录时间', tg: '标签', lnk: '打开 URLhaus 页面', dom: '域名' },
+      hi: { rn: 'डोमेन की उम्र (RDAP)', ru: 'URLhaus (मैलवेयर URL)', d0: 'आज ही रजिस्टर हुआ', d: '{n} दिन', m: '{n} महीने', y: '{n} साल', vnew: 'बहुत नया, फ़िशिंग का आम संकेत', nw: 'नया', old: 'पुराना डोमेन (इसका मतलब यह नहीं कि लिंक सुरक्षित है)', reg: 'रजिस्टर हुआ', rar: 'रजिस्ट्रार', uf: 'URLhaus मैलवेयर डेटाबेस में दर्ज है', uc: 'URLhaus में नहीं है (इसका मतलब यह नहीं कि लिंक सुरक्षित है)', th: 'ख़तरा', st: 'स्थिति', ad: 'जोड़ा गया', tg: 'टैग', lnk: 'URLhaus पेज खोलें', dom: 'डोमेन' }
+    };
+    const clRH = () => CL_RH[document.documentElement.lang || 'ar'] || CL_RH.en;
+    const clAgeTxt = (R, days) => days < 1 ? R.d0 : days < 60 ? R.d.replace('{n}', days) : days < 730 ? R.m.replace('{n}', Math.floor(days / 30)) : R.y.replace('{n}', Math.floor(days / 365));
+    const srcRowHtml = (name, color, text, extra) => '<div style="padding:6px 4px;border-bottom:1px solid rgba(148,163,184,.12)" dir="auto"><b>' + name + '</b>: <span style="color:' + color + '">' + text + '</span>' + (extra || '') + '</div>';
+    window.__rdapRow = function (vt) {
+      const S = CL_SRC[document.documentElement.lang || 'ar'] || CL_SRC.en;
+      const R = clRH();
+      const g = vt && vt.rdap;
+      let inner = '';
+      if (!g || typeof g !== 'object') inner = srcRowHtml(R.rn, '#9ca3af', S.uN);
+      else if (g.ok === false) inner = srcRowHtml(R.rn, '#9ca3af', g.error === 'not a domain' ? '—' : S.uF + (g.error ? ' (' + vtEsc(String(g.error).slice(0, 60)) + ')' : ''));
+      else {
+        const n = Number(g.ageDays) || 0;
+        const txt = clAgeTxt(R, n);
+        let color, note;
+        if (n < 30) { color = '#f87171'; note = '⚠ ' + txt + ' (' + R.vnew + ')'; }
+        else if (n < 180) { color = '#fbbf24'; note = txt + ' (' + R.nw + ')'; }
+        else { color = '#34d399'; note = txt + ' · ' + R.old; }
+        let rows = usDbRow(S.xsrc, 'rdap.org', '#e2e8f0') + usDbRow(R.dom, vtEsc(g.domain || ''), '#e2e8f0') + usDbRow(R.reg, vtEsc(String(g.registered || '').slice(0, 10)), color) + usDbRow(S.xres, vtEsc(String(n)) + ' d', color);
+        if (g.registrar) rows += usDbRow(R.rar, vtEsc(g.registrar), '#e2e8f0');
+        inner = srcRowHtml(R.rn, color, note) + usDbBox('rdap / domain', rows);
+      }
+      return '<div data-rdap-block>' + inner + '</div>';
+    };
+    window.__uhRow = function (vt) {
+      const S = CL_SRC[document.documentElement.lang || 'ar'] || CL_SRC.en;
+      const R = clRH();
+      const u = vt && vt.urlhaus;
+      let inner = '';
+      if (!u || typeof u !== 'object') inner = srcRowHtml(R.ru, '#9ca3af', S.uN);
+      else if (u.ok === false) inner = srcRowHtml(R.ru, '#9ca3af', clNoKey(u.error) ? S.uK : S.uF + (u.error ? ' (' + vtEsc(String(u.error).slice(0, 60)) + ')' : ''));
+      else if (u.status === 'found') {
+        let rows = usDbRow(S.xsrc, 'urlhaus-api.abuse.ch', '#e2e8f0') + usDbRow(S.xq, 'POST /v1/url/', '#e2e8f0') + usDbRow(S.xres, '<span style="color:#f87171;font-weight:700">' + vtEsc(R.uf) + '</span>', '#f87171');
+        if (u.threat) rows += usDbRow(R.th, vtEsc(u.threat), '#f87171');
+        if (u.urlStatus) rows += usDbRow(R.st, vtEsc(u.urlStatus), '#e2e8f0');
+        if (u.dateAdded) rows += usDbRow(R.ad, vtEsc(u.dateAdded), '#e2e8f0');
+        if (u.tags && u.tags.length) rows += usDbRow(R.tg, vtEsc(u.tags.join(', ')), '#e2e8f0');
+        const link = typeof u.resultUrl === 'string' && /^https:\/\/urlhaus\.abuse\.ch\//.test(u.resultUrl) ? '<div style="margin-top:6px"><a href="' + vtEsc(u.resultUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;font-weight:700">' + R.lnk + '</a></div>' : '';
+        inner = srcRowHtml(R.ru, '#f87171', '⚠ ' + R.uf) + usDbBox('urlhaus / url lookup', rows) + link;
+      } else {
+        const rows = usDbRow(S.xsrc, 'urlhaus-api.abuse.ch', '#e2e8f0') + usDbRow(S.xq, 'POST /v1/url/', '#e2e8f0') + usDbRow(S.xres, '<span style="color:#34d399;font-weight:700">' + vtEsc(S.xnr) + '</span>', '#34d399');
+        inner = srcRowHtml(R.ru, '#34d399', R.uc) + usDbBox('urlhaus / url lookup', rows);
+      }
+      return '<div data-uh-block>' + inner + '</div>';
+    };
+    window.__uhFound = vt => !!(vt && vt.urlhaus && vt.urlhaus.ok !== false && vt.urlhaus.status === 'found');
+    window.__rdapYoung = vt => !!(vt && vt.rdap && vt.rdap.ok !== false && typeof vt.rdap.ageDays === 'number' && vt.rdap.ageDays < 30);
     const usTog = S => ' · <a href="#" data-us-toggle style="color:#7dd3fc;text-decoration:underline;font-weight:700">' + S.xsh + '</a>';
     const usOpen = (S, u) => (typeof u.resultUrl === 'string' && /^https:\/\/urlscan\.io\//.test(u.resultUrl)) ? '<div style="margin-top:8px"><a href="' + vtEsc(u.resultUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;font-weight:700">' + S.vopen + '</a></div>' : '';
     window.__usPanel = function (S, u) {
@@ -5333,10 +5432,11 @@ CL_I18N.tunnel = {
     if (!window.__otxToggleBound) {
       window.__otxToggleBound = true;
       document.addEventListener('click', ev => {
-        const b = ev.target.closest && (ev.target.closest('[data-otx-toggle]') || ev.target.closest('[data-us-toggle]')); if (!b) return;
+        const b = ev.target.closest && (ev.target.closest('[data-otx-toggle]') || ev.target.closest('[data-us-toggle]') || ev.target.closest('[data-gs-toggle]')); if (!b) return;
         ev.preventDefault();
         const isUs = b.hasAttribute('data-us-toggle');
-        const box = b.closest('[data-src-block]'); const panel = box && box.querySelector(isUs ? '[data-us-panel]' : '[data-otx-panel]'); if (!panel) return;
+        const isGs = b.hasAttribute('data-gs-toggle');
+        const box = b.closest('[data-src-block]'); const panel = box && box.querySelector(isGs ? '[data-gs-panel]' : isUs ? '[data-us-panel]' : '[data-otx-panel]'); if (!panel) return;
         const open = panel.style.display !== 'none';
         panel.style.display = open ? 'none' : 'block';
         const S = CL_SRC[document.documentElement.lang || 'ar'] || CL_SRC.en; b.textContent = open ? S.xsh : S.xhd;
@@ -5363,7 +5463,7 @@ CL_I18N.tunnel = {
         } else ur = row(S.us, G, S.uC + otxTog(S));
       } else ur = row(S.us, G, S.uN);
       return '<div data-src-block style="margin-top:10px;padding:12px;border:1px solid rgba(148,163,184,.25);border-radius:12px;background:rgba(2,6,23,.55);font-size:12px;line-height:1.7">' +
-        '<div style="color:#9ca3af;font-weight:700;margin-bottom:2px">' + S.title + '</div>' + ur + (u && u.ok !== false && u.status === 'found' ? otxPanel(S, u) : '') + window.__usRow(vt) + '</div>';
+        '<div style="color:#9ca3af;font-weight:700;margin-bottom:2px">' + S.title + '</div>' + ur + (u && u.ok !== false && u.status === 'found' ? otxPanel(S, u) : '') + window.__usRow(vt) + window.__gsbRow(vt) + window.__rdapRow(vt) + window.__uhRow(vt) + '</div>';
     };
     window.__vtLine = function (vt) {
       if (vt && vt.ok === false && vt.error === 'busy') return 'VirusTotal: ' + ({ar:'مشغول لحظياً (حد الخطة المجانية 4 طلبات في الدقيقة) — جرّب بعد دقيقة',en:'busy for a moment (free plan limit: 4 requests per minute) — try again in a minute',de:'kurz ausgelastet (Limit des kostenlosen Plans: 4 Anfragen pro Minute) – in einer Minute erneut versuchen',it:'occupato (limite del piano gratuito: 4 richieste al minuto) — riprova tra un minuto',es:'ocupado un momento (límite del plan gratuito: 4 solicitudes por minuto) — inténtalo en un minuto',fr:'occupé un instant (limite du plan gratuit : 4 requêtes par minute) — réessayez dans une minute',zh:'暂时繁忙（免费版限制：每分钟 4 次请求）——请一分钟后重试',hi:'कुछ देर के लिए व्यस्त (मुफ़्त प्लान की सीमा: प्रति मिनट 4 अनुरोध) — एक मिनट बाद फिर कोशिश करें'}[document.documentElement.lang || 'ar'] || 'busy');
@@ -5378,17 +5478,34 @@ CL_I18N.tunnel = {
     };
     // ===== حالة "قيد الفحص" و"مش متأكد": ما نقولش "آمن" من غير بيانات من المصادر =====
     const CL_UNK = {
-      ar: { pt: 'جاري الفحص… لسه مستنيين المصادر', pd: 'لسه مستنيين VirusTotal وOTX وurlscan. مفيش حكم نهائي لحد ما يردّوا.', pb: 'قيد الفحص', uf: 'مش متأكد — المصادر ما ردّتش', un: 'مش متأكد — VirusTotal ما عندوش سجل للرابط ده', ud: 'المصادر الخارجية ما ردّتش أو ما عندهاش سجل للرابط. ده مش معناه إنه آمن، متفتحوش إلا لو واثق فيه.', ub: 'غير مؤكد', el: 'مستني {n} ثانية' },
-      en: { pt: 'Scanning… still waiting for the sources', pd: 'Still waiting for VirusTotal, OTX and urlscan. No final verdict until they answer.', pb: 'Scanning', uf: 'Not sure — the sources did not answer', un: 'Not sure — VirusTotal has no record of this link', ud: 'The external sources did not answer or have no record of this link. That does not mean it is safe. Do not open it unless you trust it.', ub: 'Unverified', el: 'Waiting {n}s' },
-      de: { pt: 'Prüfung läuft… warte noch auf die Quellen', pd: 'Warte noch auf VirusTotal, OTX und urlscan. Kein Endurteil, bis sie antworten.', pb: 'In Prüfung', uf: 'Unsicher – die Quellen haben nicht geantwortet', un: 'Unsicher – VirusTotal hat keinen Eintrag zu diesem Link', ud: 'Die externen Quellen haben nicht geantwortet oder kennen den Link nicht. Das heißt nicht, dass er sicher ist. Öffnen Sie ihn nur, wenn Sie ihm vertrauen.', ub: 'Unbestätigt', el: 'Wartezeit {n} s' },
-      it: { pt: 'Scansione in corso… in attesa delle fonti', pd: 'In attesa di VirusTotal, OTX e urlscan. Nessun verdetto finale finché non rispondono.', pb: 'In corso', uf: 'Non sicuro — le fonti non hanno risposto', un: 'Non sicuro — VirusTotal non ha alcun record di questo link', ud: 'Le fonti esterne non hanno risposto o non conoscono il link. Non significa che sia sicuro. Aprilo solo se ti fidi.', ub: 'Non verificato', el: 'Attesa {n} s' },
-      es: { pt: 'Analizando… esperando a las fuentes', pd: 'Esperando a VirusTotal, OTX y urlscan. No hay veredicto final hasta que respondan.', pb: 'Analizando', uf: 'No estoy seguro — las fuentes no respondieron', un: 'No estoy seguro — VirusTotal no tiene registro de este enlace', ud: 'Las fuentes externas no respondieron o no conocen el enlace. Eso no significa que sea seguro. No lo abras si no confías en él.', ub: 'Sin verificar', el: 'Esperando {n} s' },
-      fr: { pt: 'Analyse en cours… en attente des sources', pd: 'En attente de VirusTotal, OTX et urlscan. Pas de verdict final tant qu’ils n’ont pas répondu.', pb: 'En cours', uf: 'Incertain — les sources n’ont pas répondu', un: 'Incertain — VirusTotal n’a aucun enregistrement de ce lien', ud: 'Les sources externes n’ont pas répondu ou ne connaissent pas ce lien. Cela ne veut pas dire qu’il est sûr. Ne l’ouvrez que si vous lui faites confiance.', ub: 'Non vérifié', el: 'Attente {n} s' },
-      zh: { pt: '正在检测…仍在等待各数据源', pd: '仍在等待 VirusTotal、OTX 和 urlscan。在它们回复之前不给出最终结论。', pb: '检测中', uf: '无法确定——数据源没有响应', un: '无法确定——VirusTotal 没有该链接的记录', ud: '外部数据源没有响应，或没有该链接的记录。这并不代表它安全。除非你信任它，否则不要打开。', ub: '未确认', el: '已等待 {n} 秒' },
-      hi: { pt: 'जाँच जारी है… स्रोतों के जवाब का इंतज़ार', pd: 'VirusTotal, OTX और urlscan का इंतज़ार है। जवाब आने तक कोई अंतिम फ़ैसला नहीं।', pb: 'जाँच जारी', uf: 'पक्का नहीं — स्रोतों ने जवाब नहीं दिया', un: 'पक्का नहीं — VirusTotal के पास इस लिंक का कोई रिकॉर्ड नहीं', ud: 'बाहरी स्रोतों ने जवाब नहीं दिया या उनके पास इस लिंक का रिकॉर्ड नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित है। भरोसा न हो तो न खोलें।', ub: 'असत्यापित', el: '{n} सेकंड से इंतज़ार' }
+      ar: { pt: 'جاري الفحص… لسه مستنيين المصادر', pd: 'لسه مستنيين VirusTotal وOTX وurlscan وGoogle Safe Browsing. مفيش حكم نهائي لحد ما يردّوا.', pb: 'قيد الفحص', uf: 'مش متأكد — المصادر ما ردّتش', un: 'مش متأكد — VirusTotal ما عندوش سجل للرابط ده', ud: 'المصادر الخارجية ما ردّتش أو ما عندهاش سجل للرابط. ده مش معناه إنه آمن، متفتحوش إلا لو واثق فيه.', ub: 'غير مؤكد', el: 'مستني {n} ثانية' },
+      en: { pt: 'Scanning… still waiting for the sources', pd: 'Still waiting for VirusTotal, OTX, urlscan and Google Safe Browsing. No final verdict until they answer.', pb: 'Scanning', uf: 'Not sure — the sources did not answer', un: 'Not sure — VirusTotal has no record of this link', ud: 'The external sources did not answer or have no record of this link. That does not mean it is safe. Do not open it unless you trust it.', ub: 'Unverified', el: 'Waiting {n}s' },
+      de: { pt: 'Prüfung läuft… warte noch auf die Quellen', pd: 'Warte noch auf VirusTotal, OTX, urlscan und Google Safe Browsing. Kein Endurteil, bis sie antworten.', pb: 'In Prüfung', uf: 'Unsicher – die Quellen haben nicht geantwortet', un: 'Unsicher – VirusTotal hat keinen Eintrag zu diesem Link', ud: 'Die externen Quellen haben nicht geantwortet oder kennen den Link nicht. Das heißt nicht, dass er sicher ist. Öffnen Sie ihn nur, wenn Sie ihm vertrauen.', ub: 'Unbestätigt', el: 'Wartezeit {n} s' },
+      it: { pt: 'Scansione in corso… in attesa delle fonti', pd: 'In attesa di VirusTotal, OTX, urlscan e Google Safe Browsing. Nessun verdetto finale finché non rispondono.', pb: 'In corso', uf: 'Non sicuro — le fonti non hanno risposto', un: 'Non sicuro — VirusTotal non ha alcun record di questo link', ud: 'Le fonti esterne non hanno risposto o non conoscono il link. Non significa che sia sicuro. Aprilo solo se ti fidi.', ub: 'Non verificato', el: 'Attesa {n} s' },
+      es: { pt: 'Analizando… esperando a las fuentes', pd: 'Esperando a VirusTotal, OTX, urlscan y Google Safe Browsing. No hay veredicto final hasta que respondan.', pb: 'Analizando', uf: 'No estoy seguro — las fuentes no respondieron', un: 'No estoy seguro — VirusTotal no tiene registro de este enlace', ud: 'Las fuentes externas no respondieron o no conocen el enlace. Eso no significa que sea seguro. No lo abras si no confías en él.', ub: 'Sin verificar', el: 'Esperando {n} s' },
+      fr: { pt: 'Analyse en cours… en attente des sources', pd: 'En attente de VirusTotal, OTX, urlscan et Google Safe Browsing. Pas de verdict final tant qu’ils n’ont pas répondu.', pb: 'En cours', uf: 'Incertain — les sources n’ont pas répondu', un: 'Incertain — VirusTotal n’a aucun enregistrement de ce lien', ud: 'Les sources externes n’ont pas répondu ou ne connaissent pas ce lien. Cela ne veut pas dire qu’il est sûr. Ne l’ouvrez que si vous lui faites confiance.', ub: 'Non vérifié', el: 'Attente {n} s' },
+      zh: { pt: '正在检测…仍在等待各数据源', pd: '仍在等待 VirusTotal、OTX、urlscan 和 Google Safe Browsing。在它们回复之前不给出最终结论。', pb: '检测中', uf: '无法确定——数据源没有响应', un: '无法确定——VirusTotal 没有该链接的记录', ud: '外部数据源没有响应，或没有该链接的记录。这并不代表它安全。除非你信任它，否则不要打开。', ub: '未确认', el: '已等待 {n} 秒' },
+      hi: { pt: 'जाँच जारी है… स्रोतों के जवाब का इंतज़ार', pd: 'VirusTotal, OTX, urlscan और Google Safe Browsing का इंतज़ार है। जवाब आने तक कोई अंतिम फ़ैसला नहीं।', pb: 'जाँच जारी', uf: 'पक्का नहीं — स्रोतों ने जवाब नहीं दिया', un: 'पक्का नहीं — VirusTotal के पास इस लिंक का कोई रिकॉर्ड नहीं', ud: 'बाहरी स्रोतों ने जवाब नहीं दिया या उनके पास इस लिंक का रिकॉर्ड नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित है। भरोसा न हो तो न खोलें।', ub: 'असत्यापित', el: '{n} सेकंड से इंतज़ार' }
     };
     window.__clU = (k) => { const T = CL_UNK[document.documentElement.lang || 'ar'] || CL_UNK.en; return T[k] || ''; };
     window.__clElapsed = () => { const S = window.__clVTS; const n = S && S.t0 ? Math.max(0, Math.round((Date.now() - S.t0) / 1000)) : 0; return window.__clU('el').replace('{n}', n); };
+    // v21: بيحدد وزن إشارة VirusTotal بالنسبة للمصادر التانية. none = مفيش إشارة، strong = خطر مؤكد، weak = إشارة ضعيفة لوحدها (مشبوه)، discount = إشارة ضعيفة وباقي المصادر نضيفة
+    window.__clVtTier = function (vt, local) {
+      const real = !!(vt && vt.ok !== false && vt.found && vt.total > 0);
+      const m = real ? (vt.malicious || 0) : 0, s = real ? (vt.suspicious || 0) : 0;
+      if (!(m > 0 || s > 0)) return 'none';
+      if (m >= 3) return 'strong';
+      if (vt.gsb && vt.gsb.ok !== false && vt.gsb.status === 'found') return 'strong';
+      if (window.__uhFound && window.__uhFound(vt)) return 'strong';
+      const u = vt.urlscan;
+      if (u && u.ok !== false && u.status === 'done' && u.malicious) return 'strong';
+      if ((Number(local) || 0) >= 50) return 'strong';
+      const gClear = !!(vt.gsb && vt.gsb.ok !== false && vt.gsb.status === 'clear');
+      const o = vt.otx;
+      const oKnown = !!(o && o.ok !== false && Array.isArray(o.validation) && o.validation.some(x => /whitelist|majestic/i.test(String(x))));
+      if (gClear && oKnown && (Number(local) || 0) < 25) return 'discount';
+      return 'weak';
+    };
     // الحكم من الدليل: h = نتيجة المحرك المحلي، vt = رد الـ Worker (أو null)، pending = لسه مستنيين الرد
     window.__clAssess = function (h, vt, pending) {
       const local = Math.max(0, Math.min(100, Number(h && h.localScore != null ? h.localScore : (h && h.score)) || 0));
@@ -5397,13 +5514,24 @@ CL_I18N.tunnel = {
       if (h && h.trusted) return { level: band(local), score: local };
       const real = !!(vt && vt.ok !== false && vt.found && vt.total > 0);
       const m = real ? (vt.malicious || 0) : 0, s = real ? (vt.suspicious || 0) : 0;
-      if (m > 0 || s > 0) {
-        // أي محرك قال خطر = نطاق الخطر. الدرجة بتطلع مع عدد الخطر والمشبوه، والفحص المحلي بيزوّد عليها ما بيحدّهاش
+      // v21: VirusTotal لوحده ما بيحكمش. كل مصدر له نتيجته، والحكم النهائي بيجمعهم (شوف __clVtTier)
+      const tier = window.__clVtTier(vt, local);
+      if (tier === 'strong') {
+        // 3 محركات أو أكتر، أو مصدر تاني أكّد (urlscan / الفحص المحلي) = نطاق الخطر
         const base = m > 0 ? Math.min(100, 60 + m * 8 + s * 3) : Math.min(49, 25 + s * 6);
         const score = Math.min(100, base + Math.round(local * 0.3));
         return { level: (m > 0 || score >= 50) ? 'danger' : 'warn', score, vtBad: true };
       }
+      if (tier === 'weak') {
+        // محركين أو أقل لوحدهم من غير تأكيد من مصدر تاني = مشبوه بس، مش خطر
+        return { level: 'warn', score: Math.min(49, Math.max(25, 25 + m * 8 + s * 4) + Math.round(local * 0.3)), vtBad: true };
+      }
+      // tier === 'discount': محركين أو أقل، وجوجل نضيف، وOTX شايفه موقع معروف، والمحلي نضيف: نكمّل الحكم العادي (صف VirusTotal لسه ظاهر بنتيجته الحقيقية)
+      // جوجل سيف براوزنج مصنّف الرابط = تهديد مؤكد (ده نفس الحكم اللي كروم بيمنع بسببه)، فالنتيجة خطر حتى لو باقي المصادر مالقتش حاجة
+      if (vt && vt.gsb && vt.gsb.ok !== false && vt.gsb.status === 'found') return { level: 'danger', score: Math.max(local, 60), gsbBad: true };
+      if (window.__uhFound && window.__uhFound(vt)) return { level: 'danger', score: Math.max(local, 60), uhBad: true };
       if (local >= 50) return { level: 'danger', score: local };
+      if (window.__rdapYoung && window.__rdapYoung(vt)) return { level: 'warn', score: Math.max(local, 35), ageBad: true };
       if (pending) return { level: local >= 25 ? 'warn' : 'pending', score: local };
       if (real) return { level: band(local), score: local };      // VirusTotal ردّ ومالقاش حاجة + المحلي نضيف = آمن
       return { level: 'unknown', score: local, why: (vt && vt.ok === false) ? 'fail' : 'norecord' };
@@ -5432,6 +5560,9 @@ CL_I18N.tunnel = {
       if (tone !== 'safe' && tone !== 'pending') {
         const reasons = (heuristics.findings || []).map(f => String(f).replace(/<[^>]*>/g, '').trim()).filter(Boolean).slice(0, 3);
         if (A.vtBad) { try { const S = window.__clVTS; if (S && S.vt && window.__vtLine) reasons.unshift(String(window.__vtLine(S.vt)).replace(/<[^>]*>/g, '').trim()); } catch (e) {} }
+        if (A.uhBad) { try { reasons.unshift('URLhaus: ' + clRH().uf); } catch (e) {} }
+        if (A.ageBad) { try { const Rr = clRH(); reasons.unshift(Rr.rn + ': ' + clAgeTxt(Rr, window.__clVTS.vt.rdap.ageDays) + ' (' + Rr.vnew + ')'); } catch (e) {} }
+        if (A.gsbBad) { try { const GG = CL_GSB[document.documentElement.lang || 'ar'] || CL_GSB.en; reasons.unshift('Google Safe Browsing: ' + GG.gb); } catch (e) {} }
         if (reasons.length) {
           html += '<br><small>' + V.why + ': ' + reasons.slice(0, 4).map(r => r.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))).join(' • ') + '</small>';
         }
@@ -10156,8 +10287,9 @@ window.__ckAsstApi={ask:ask,speak:speak,toggleLive:toggleLive};
     var v = window.__lastVT && window.__lastVT.href === target.href ? window.__lastVT.vt : null;
     var real = v && v.ok !== false && v.found && v.total > 0;
     var mal = real ? (v.malicious || 0) : 0, sus = real ? (v.suspicious || 0) : 0;
-    if (mal > 0 || H.isTunneling || H.score >= 50) return 'bad';
-    if (sus > 0 || H.score >= 25) return 'warn';
+    var tier = window.__clVtTier ? window.__clVtTier(v, H.score) : (mal > 0 ? 'strong' : sus > 0 ? 'weak' : 'none');
+    if (tier === 'strong' || H.isTunneling || H.score >= 50) return 'bad';
+    if (tier === 'weak' || H.score >= 25) return 'warn';
     // "آمن" بس لو نطاق موثّق، أو VirusTotal ردّ ومالقاش حاجة. غير كده: مش متأكد
     if (H.trusted || real) return 'safe';
     return 'unknown';
