@@ -12,7 +12,16 @@ import android.graphics.Bitmap;
 import android.util.Patterns;
 import android.widget.FrameLayout;
 import android.widget.Toast;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.io.FileInputStream;
 import java.util.regex.Matcher;
 import android.net.Uri;
 import android.os.Bundle;
@@ -31,6 +40,9 @@ public class MainActivity extends Activity {
     // الملف اللي في assets بيتعرض من العنوان الداخلي ده
     private static final String HOST = "appassets.androidplatform.net";
     private static final String HOME = "https://" + HOST + "/index.html";
+    // الصفحة الحقيقية على الموقع: التطبيق بيحمّلها من هنا كل مرة، ولو النت مقطوع بيستخدم آخر نسخة محفوظة أو النسخة اللي جوه التطبيق
+    private static final String REMOTE = "https://zeroxslam.github.io/check-link-Ai/index.html";
+    private static final String DOWNLOAD_PAGE = "https://zeroxslam.github.io/check-link-Ai/download.html";
 
     private WebView web;
     private TextToSpeech tts;
@@ -65,17 +77,17 @@ public class MainActivity extends Activity {
                 if (!HOST.equals(u.getHost())) return null;
                 if (!"/index.html".equals(u.getPath()))
                     return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-                try {
-                    return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
-                } catch (IOException e) {
-                    return null;
-                }
+                return pageResponse();
             }
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
-                if (HOST.equals(u.getHost())) return false;
+                if (HOST.equals(u.getHost())) {
+                    // لينك صفحة التحميل جوه الصفحة نسبي، فنفتحه من الموقع الحقيقي في المتصفح
+                    if ("/download.html".equals(u.getPath())) { openInBrowser(Uri.parse(DOWNLOAD_PAGE)); return true; }
+                    return false;
+                }
                 if ("about:blank".equals(u.toString())) { finish(); return true; } // زرار "ارجع للأمان"
                 // أي رابط خارجي يتفتح في متصفح تاني، وما يتحملش جوه التطبيق
                 openInBrowser(u);
@@ -117,6 +129,74 @@ public class MainActivity extends Activity {
 
         handle(getIntent());
         if (b == null && Intent.ACTION_MAIN.equals(getIntent().getAction())) askDefaultBrowser();
+    }
+
+    // الصفحة: من الموقع أولًا، وبعدين آخر نسخة محفوظة، وبعدين النسخة اللي جوه التطبيق
+    private WebResourceResponse pageResponse() {
+        byte[] data = fetchRemote();
+        if (data != null) saveCache(data);
+        else data = readCache();
+        if (data == null) {
+            try {
+                return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
+            } catch (IOException e) {
+                return null;
+            }
+        }
+        return new WebResourceResponse("text/html", "utf-8", new ByteArrayInputStream(data));
+    }
+
+    private byte[] fetchRemote() {
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL(REMOTE + "?t=" + System.currentTimeMillis()).openConnection();
+            c.setConnectTimeout(3000);
+            c.setReadTimeout(5000);
+            c.setRequestProperty("Cache-Control", "no-cache");
+            if (c.getResponseCode() != 200) return null;
+            InputStream in = c.getInputStream();
+            ByteArrayOutputStream out = new ByteArrayOutputStream(1 << 20);
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            byte[] d = out.toByteArray();
+            // نتأكد إنها صفحة CheckLink كاملة مش صفحة خطأ، وإلا ما نحفظهاش
+            if (d.length < 100000) return null;
+            String text = new String(d, StandardCharsets.UTF_8);
+            if (!text.contains("<html") || !text.contains("CheckLinkNative")) return null;
+            return d;
+        } catch (Exception e) {
+            return null;
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
+
+    private void saveCache(byte[] d) {
+        try {
+            File tmp = new File(getFilesDir(), "page-cache.tmp");
+            FileOutputStream o = new FileOutputStream(tmp);
+            o.write(d);
+            o.close();
+            File dst = new File(getFilesDir(), "page-cache.html");
+            if (!tmp.renameTo(dst)) tmp.delete();
+        } catch (Exception ignored) {}
+    }
+
+    private byte[] readCache() {
+        try {
+            File f = new File(getFilesDir(), "page-cache.html");
+            if (!f.exists()) return null;
+            FileInputStream in = new FileInputStream(f);
+            ByteArrayOutputStream out = new ByteArrayOutputStream(1 << 20);
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            in.close();
+            return out.toByteArray();
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     // أول مرة بس: نطلب من المستخدم يخلي التطبيق هو المتصفح الافتراضي عشان كل لينك يتفحص
