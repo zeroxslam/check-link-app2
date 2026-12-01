@@ -265,7 +265,12 @@ public class MainActivity extends Activity {
             }
             view.setPackage(chosen);
         }
-        try { startActivity(view); } catch (Exception ignored) {}
+        try {
+            startActivity(view);
+        } catch (Exception e) {
+            if ("mailto".equals(scheme))
+                Toast.makeText(this, "مفيش تطبيق إيميل على الموبايل. ابعت على teamchecklinkai@gmail.com", Toast.LENGTH_LONG).show();
+        }
     }
 
     @Override
