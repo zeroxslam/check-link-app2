@@ -20,10 +20,9 @@ jobs:
         run: echo "$CHECKLINK_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/checklink-release.jks"
       - name: Build signed release APK
         env:
-          CHECKLINK_KEYSTORE: ${{ runner.temp }}/checklink-release.jks
           CHECKLINK_STORE_PASS: ${{ secrets.CHECKLINK_STORE_PASS }}
           CHECKLINK_KEY_PASS: ${{ secrets.CHECKLINK_KEY_PASS }}
-        run: gradle assembleRelease --no-daemon
+        run: gradle assembleRelease --no-daemon -PCHECKLINK_KEYSTORE="$RUNNER_TEMP/checklink-release.jks" -PCHECKLINK_STORE_PASS="$CHECKLINK_STORE_PASS" -PCHECKLINK_KEY_PASS="$CHECKLINK_KEY_PASS" 
       - name: Locate built APK
         run: find . -name "*.apk" -printf "%p %s bytes\n"
       - uses: actions/upload-artifact@v4
