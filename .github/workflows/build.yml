@@ -14,8 +14,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - run: gradle assembleDebug --no-daemon
+      - name: Decode release keystore
+        env:
+          CHECKLINK_KEYSTORE_B64: ${{ secrets.CHECKLINK_KEYSTORE_B64 }}
+        run: echo "$CHECKLINK_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/checklink-release.jks"
+      - name: Build signed release APK
+        env:
+          CHECKLINK_KEYSTORE: ${{ runner.temp }}/checklink-release.jks
+          CHECKLINK_STORE_PASS: ${{ secrets.CHECKLINK_STORE_PASS }}
+          CHECKLINK_KEY_PASS: ${{ secrets.CHECKLINK_KEY_PASS }}
+        run: gradle assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: CheckLink-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/release/app-release.apk
