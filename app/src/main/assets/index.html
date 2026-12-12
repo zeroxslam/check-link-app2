@@ -2362,6 +2362,15 @@ main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
 
   <!-- Main Container -->
   <main class="wrap w-full flex-grow" style="padding-top:1.5rem;padding-bottom:2rem">
+<script>(function(){
+var TX={ar:{w:"شاهد أولاً",i:"إيه هو CheckLink AI في دقيقة",f:"كل مميزات CheckLink AI",g:"شرح: إزاي ترفع موقعك على GitHub Pages",p:"شرح: نقل التقدم من التطبيق للموقع واستلام الشهادة من Chrome",o:"لو الفيديو مش بيشتغل: افتحه مباشرة"},en:{w:"Watch first",i:"What is CheckLink AI (1 minute)",f:"All CheckLink AI features",g:"Guide: publish your site with GitHub Pages",p:"Guide: move your progress from the app to the site and get your certificate in Chrome",o:"Video not playing? Open it directly",n:"Videos are narrated in Egyptian Arabic."}};
+function box(t,src,poster,l,note){var x=TX[l]||TX.ar;var B='https://zeroxslam.github.io/check-link-Ai/';src=B+src;poster=B+poster;return '<div class="card" style="text-align:center"><div style="font-weight:800;margin:0 0 .5rem">'+t+'</div><div style="position:relative;max-width:420px;margin:0 auto"><video controls playsinline preload="metadata" poster="'+poster+'" style="width:100%;max-height:70vh;border-radius:12px;background:#000;display:block"><source src="'+src+'" type="video/mp4"></video><button type="button" class="vgPlay" aria-label="Play" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:0;background:rgba(37,99,235,.92);color:#fff;font-size:26px;line-height:64px;cursor:pointer;padding:0">&#9654;</button></div><a target="_blank" rel="noopener" style="display:inline-block;margin-top:.35rem;font-size:.8rem;opacity:.8;text-decoration:underline;color:inherit" href="'+src+'">'+x.o+'</a>'+(note&&x.n?'<div class="sub" style="margin:.3rem 0 0">'+x.n+'</div>':'')+'</div>';}
+window.__vgTop=function(l){var x=TX[l]||TX.ar;return '<h3 style="font-size:1.1rem;font-weight:800;margin:.8rem 0 .3rem">&#127916; '+x.w+'</h3>'+box(x.i,"v-intro.mp4","28-p-intro.jpg",l,l!=='ar')+box(x.f,"v-features.mp4","29-p-features.jpg",l,l!=='ar');};
+window.__vgLesson=function(L,s,l){var x=TX[l]||TX.ar;if(L.id==='web-14'&&s===4)return box(x.g,l==='en'?"v-github-en.mp4":"v-github-ar.mp4",l==='en'?"p-github-en.jpg":"p-github-ar.jpg",l,false);if(L.id==='web-15'&&s===7)return box(x.p,"v-progress.mp4","p-progress.jpg",l,l!=='ar');return '';};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vgPlay');if(b){var v=b.parentNode.querySelector('video');if(v)v.play();}});
+document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VIDEO'){var b=e.target.parentNode.querySelector('.vgPlay');if(b)b.style.display='none';}},true);
+document.addEventListener('ended',function(e){if(e.target&&e.target.tagName==='VIDEO'){var b=e.target.parentNode.querySelector('.vgPlay');if(b)b.style.display='';}},true);
+})();</script>
 
     <!-- البحث -->
     <section class="hero">
@@ -2515,7 +2524,7 @@ main [class*="opacity-"][class*="text-"] { opacity: 1 !important; }
         <button id="clConsentBtn" type="button" disabled style="padding:.4rem .9rem;border-radius:8px;border:0;background:#3b6bff;color:#fff;font-size:.8rem;cursor:pointer;opacity:.5">إرسال الموافقة</button>
       </div>
     </div>
-    <script>(function(){var l=(document.documentElement.lang||'ar').slice(0,2),T={en:{a:'Used CheckLink and want to share your testimonial or certificate? Email it to us and we will publish it on our pages. Enter your name, tick the approval box, then press the button: your email app opens with the message ready. Attach your certificate and send.',m:'Contact us:',n:'Name',c:'I agree that CheckLink may use my name and testimonial and publish them on its pages',b:'Send my approval',s:'CheckLink approval'},ar:{a:'جربت CheckLink وعايز تشاركنا شهادتك؟ ابعتها لنا على الإيميل وإحنا هننشرها في صفحات CheckLink. اكتب اسمك، علّم على الموافقة، واضغط الزر: هيفتح لك تطبيق الإيميل والرسالة جاهزة. أرفق الشهادة وابعت.',m:'تواصل معنا:',n:'الاسم',c:'أوافق على استخدام اسمي وشهادتي ونشرها في صفحات CheckLink',b:'إرسال الموافقة',s:'موافقة CheckLink'}},t=T[l]||T.en;var $=function(i){return document.getElementById(i)};$('clMailLbl').textContent=t.m;$('clAbout').textContent=t.a;$('clConsentName').placeholder=t.n;$('clConsentTxt').textContent=t.c;$('clConsentBtn').textContent=t.b;function u(){var ok=$('clConsentChk').checked&&$('clConsentName').value.trim().length>0;$('clConsentBtn').disabled=!ok;$('clConsentBtn').style.opacity=ok?1:.5}$('clConsentChk').addEventListener('change',u);$('clConsentName').addEventListener('input',u);$('clConsentBtn').addEventListener('click',function(){var n=$('clConsentName').value.trim();if(!n||!$('clConsentChk').checked)return;location.href='mailto:teamchecklinkai@gmail.com?subject='+encodeURIComponent(t.s)+'&body='+encodeURIComponent(t.c+'\n\n'+t.n+': '+n)})})();</script>
+    <script>(function(){var T={"en":{"a":"Used CheckLink and want to share your testimonial or certificate? Email it to us and we will publish it on our pages. Enter your name, tick the approval box, then press the button: your email app opens with the message ready. Attach your certificate and send.","m":"Contact us:","n":"Name","c":"I agree that CheckLink may use my name and testimonial and publish them on its pages","b":"Send my approval","s":"CheckLink approval"},"ar":{"a":"جربت CheckLink وعايز تشاركنا شهادتك؟ ابعتها لنا على الإيميل وإحنا هننشرها في صفحات CheckLink. اكتب اسمك، علّم على الموافقة، واضغط الزر: هيفتح لك تطبيق الإيميل والرسالة جاهزة. أرفق الشهادة وابعت.","m":"تواصل معنا:","n":"الاسم","c":"أوافق على استخدام اسمي وشهادتي ونشرها في صفحات CheckLink","b":"إرسال الموافقة","s":"موافقة CheckLink"},"de":{"a":"Du hast CheckLink genutzt und möchtest deine Bewertung oder dein Zertifikat teilen? Schick es uns per E-Mail, wir veröffentlichen es auf unseren Seiten. Gib deinen Namen ein, setze das Häkchen bei der Zustimmung und tippe auf den Button: Deine E-Mail-App öffnet sich mit fertiger Nachricht. Hänge dein Zertifikat an und sende.","m":"Kontakt:","n":"Name","c":"Ich stimme zu, dass CheckLink meinen Namen und meine Bewertung auf seinen Seiten verwenden und veröffentlichen darf","b":"Zustimmung senden","s":"CheckLink-Zustimmung"},"it":{"a":"Hai usato CheckLink e vuoi condividere la tua testimonianza o il tuo certificato? Inviacelo per e-mail e lo pubblicheremo sulle nostre pagine. Scrivi il tuo nome, spunta la casella di consenso e premi il pulsante: si apre la tua app di posta con il messaggio pronto. Allega il certificato e invia.","m":"Contattaci:","n":"Nome","c":"Acconsento a che CheckLink usi il mio nome e la mia testimonianza e li pubblichi sulle sue pagine","b":"Invia consenso","s":"Consenso CheckLink"},"es":{"a":"¿Usaste CheckLink y quieres compartir tu testimonio o tu certificado? Envíanoslo por correo y lo publicaremos en nuestras páginas. Escribe tu nombre, marca la casilla de aprobación y pulsa el botón: se abre tu app de correo con el mensaje listo. Adjunta tu certificado y envía.","m":"Contáctanos:","n":"Nombre","c":"Acepto que CheckLink use mi nombre y mi testimonio y los publique en sus páginas","b":"Enviar aprobación","s":"Aprobación de CheckLink"},"fr":{"a":"Vous avez utilisé CheckLink et souhaitez partager votre témoignage ou votre certificat ? Envoyez-le-nous par e-mail et nous le publierons sur nos pages. Saisissez votre nom, cochez la case d'accord, puis appuyez sur le bouton : votre application de messagerie s'ouvre avec le message prêt. Joignez votre certificat et envoyez.","m":"Contactez-nous :","n":"Nom","c":"J'accepte que CheckLink utilise mon nom et mon témoignage et les publie sur ses pages","b":"Envoyer mon accord","s":"Accord CheckLink"},"zh":{"a":"您使用过 CheckLink，想分享您的评价或证书吗？请通过电子邮件发送给我们，我们会在我们的页面上发布。请输入姓名，勾选同意框，然后点击按钮：邮件应用会打开并已填好邮件内容。请附上您的证书后发送。","m":"联系我们：","n":"姓名","c":"我同意 CheckLink 在其页面上使用并发布我的姓名和评价","b":"发送同意","s":"CheckLink 同意"},"hi":{"a":"क्या आपने CheckLink इस्तेमाल किया है और अपनी राय या प्रमाणपत्र साझा करना चाहते हैं? उसे हमें ईमेल से भेजें, हम उसे अपने पेजों पर प्रकाशित करेंगे। अपना नाम लिखें, सहमति वाले बॉक्स पर निशान लगाएँ और बटन दबाएँ: आपका ईमेल ऐप तैयार संदेश के साथ खुलेगा। अपना प्रमाणपत्र जोड़कर भेज दें।","m":"संपर्क करें:","n":"नाम","c":"मैं सहमत हूँ कि CheckLink मेरा नाम और मेरी राय अपने पेजों पर इस्तेमाल और प्रकाशित कर सकता है","b":"सहमति भेजें","s":"CheckLink सहमति"}};var $=function(i){return document.getElementById(i)};function L(){var l=(document.documentElement.lang||'ar').slice(0,2);return T[l]?l:'en'}function paint(){var t=T[L()];$('clMailLbl').textContent=t.m;$('clAbout').textContent=t.a;$('clConsentName').placeholder=t.n;$('clConsentTxt').textContent=t.c;$('clConsentBtn').textContent=t.b}function u(){var ok=$('clConsentChk').checked&&$('clConsentName').value.trim().length>0;$('clConsentBtn').disabled=!ok;$('clConsentBtn').style.opacity=ok?1:.5}paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});$('clConsentChk').addEventListener('change',u);$('clConsentName').addEventListener('input',u);$('clConsentBtn').addEventListener('click',function(){var t=T[L()],n=$('clConsentName').value.trim();if(!n||!$('clConsentChk').checked)return;location.href='mailto:teamchecklinkai@gmail.com?subject='+encodeURIComponent(t.s)+'&body='+encodeURIComponent(t.c+'\n\n'+t.n+': '+n)})})();</script>
   </footer>
 
   <!-- Main JavaScript Engine -->
@@ -7151,6 +7160,9 @@ Date: Sat, 7 Nov 2026 18:02:09 +0000`;
       ar: 'تهديد بعقوبة أو إيقاف', en: 'Threat of consequence', why_ar: 'بيخوّفك من إيقاف حساب أو غرامة عشان تتصرف بسرعة.', why_en: 'Scares you with a suspension or penalty so you act fast.' },
     { id: 'ask_secret', w: 30, guard: true, rx: [
       P('(?:ارسل|ابعت|اكتب|ادخل|اعطني|اعطينا|شارك|زود|حدث|اكد|تاكيد|تحقق من|ادلي|ابلغ|قدم|اذكر|رد ب|رد علينا ب|املا)\\S*\\s*(?:\\S+\\s+){0,4}?(?:الرقم السري|الرمز السري|كلمه المرور|كلمه السر|الباسورد|كود|رمز التحقق|رمز التفعيل|رمز|otp|cvv|cvc|pin|بيانات البطاقه|رقم البطاقه|رقم الكارت|بيانات الكارت|بيانات الحساب|بيانات الدخول|الرقم القومي|رقم الهويه|المعلومات الشخصيه|بياناتك|معلوماتك|تاريخ انتهاء)'),
+      /* صيغ الكلام (رسالة صوتية أو مكالمة متفرّغة): "محتاج منك الكود" / "ابعتلي الكود" */
+      P('(?:محتاج|محتاجين|محتاجه|عايز|عايزه|عاوز|عاوزين|لازم)\\s+(?:منك|من حضرتك|من سيادتك|منكم)\\s+(?:\\S+\\s+){0,2}?(?:ال)?(?:كود|رمز|رقم سري|باسورد|كلمه المرور)'),
+      P('(?:ابعتلي|ابعت|ابعتها|بعتلي|قولي|اقرالي|زودني|هاتلي|اديني|اكتبلي)\\S*\\s+(?:\\S+\\s+){0,2}?(?:ال)?(?:كود|رمز|رقم سري|باسورد|كلمه المرور)'),
       /\b(?:send|enter|provide|share|reply with|confirm|verify|update|submit|give us|type)\s+(?:us\s+)?(?:your\s+|the\s+)?(?:\w+\s+){0,2}?(?:password|passcode|pin|otp|one[- ]time (?:code|password|passcode)|verification code|security code|cvv|cvc|card (?:number|details|information)|account (?:number|details|information)|log[- ]?in (?:details|credentials)|credentials|ssn|national id|personal (?:information|details|data)|identity|billing (?:information|details))\b/gi],
       ar: 'بيطلب بيانات سرية', en: 'Asks for secret data', why_ar: 'بنوك وشركات حقيقية ما بتطلبش كود أو رقم سري أو بيانات كارت في رسالة.', why_en: 'Real banks and companies never ask for codes, PINs or card data in a message.' },
     { id: 'bec', w: 30, rx: [
@@ -7330,6 +7342,9 @@ Date: Sat, 7 Nov 2026 18:02:09 +0000`;
     // لو في ماركتين من نفس النوع (فودافون + فودافون كاش) شيل العام
     const claimedUniq = claimed.filter(c => !claimed.some(o => o !== c && o.b.id !== c.b.id && o.b.n.some(n => nzAr(n).includes(nzAr(c.b.n[0])) && nzAr(n) !== nzAr(c.b.n[0]) && text.includes(nzAr(n)))));
     const govClaim = /(?:النيابه|وزاره|الداخليه|الضرائب|الجمارك|مباحث|البنك المركزي|مصلحه|الجهاز القومي|هيئه|police|tax authority|customs|ministry|central bank|irs|hmrc)/i.test(text);
+    /* ادعاء جهة من غير اسم: "أنا من البنك" / "معك من خدمة العملاء" — شائع في المكالمات والرسائل
+       الصوتية اللي مفيش فيها نطاق ولا إيميل نتأكد منه. مش إشارة لوحدها، بتكمّل نمط الانتحال. */
+    const genericClaim = /(?:انا|معك|بكلمك|بتكلمك|اتصل بك|بكلم حضرتك)\s+(?:\S+\s+){0,2}?(?:من|باسم|نيابه عن)\s*(?:ال)?(?:بنك|خدمه العملاء|خدمه عملاء|الاداره|اداره|الدعم|قسم|الشركه|المؤسسه|الجهه)/i.test(text);
 
     /* 3) الروابط */
     const links = ent.links.map(raw => {
@@ -7420,7 +7435,7 @@ Date: Sat, 7 Nov 2026 18:02:09 +0000`;
     });
 
     /* 6) منطق التركيب: ده اللي بيكشف الرسالة المصقولة الهادية */
-    const isClaim = claimedUniq.length > 0 || govClaim;
+    const isClaim = claimedUniq.length > 0 || govClaim || genericClaim;
     const demand = has('ask_secret') || has('ask_money') || (has('cta_link') && links.length > 0) || has('call') || (links.length > 0 && claimedUniq.length > 0);
     const pressure = has('urgency') || has('threat');
     if (isClaim && demand && pressure) add('triad', 'combo', 20, 'نمط انتحال كامل: جهة + طلب تصرف + ضغط', 'Classic impersonation pattern: organization + requested action + pressure', 'الرسائل المصقولة اللي من غير أخطاء لغوية بتستخدم نفس الهيكل ده بالظبط.', 'Polished, error-free scams use exactly this structure.', []);
@@ -7428,6 +7443,14 @@ Date: Sat, 7 Nov 2026 18:02:09 +0000`;
     if ((has('ask_secret')) && (links.length || claimedUniq.length)) add('combo_secret', 'combo', 10, 'طلب بيانات سرية مع جهة أو رابط', 'Secret-data request tied to an organization or link', '', '', []);
     if (has('reward') && (links.length || has('ask_money') || has('ask_secret'))) add('combo_reward', 'combo', 12, 'جائزة/استرداد + رابط أو طلب بيانات', 'Prize/refund + link or data request', '', '', []);
     if (has('invest') && (has('offplat') || links.length)) add('combo_invest', 'combo', 10, 'استثمار مضمون + تواصل خارجي', 'Guaranteed returns + outside contact', '', '', []);
+    /* انتحال صفة من العيلة: "بابا أنا في مشكلة محتاج تحويل حالا" + كتمان أو رقم جديد.
+       ده أشهر قالب احتيال بالصوت في مصر، ومفيش فيه أي رابط نتأكد منه. */
+    const famClaim = /(?:بابا|ماما|ابويا|امى|امي|اخويا|اختى|اخي|عمى|خالتى|خالى|جدو|جدتى|ابنك|بنتك|حبيبي|حبيبتى)/i.test(text);
+    const transferAsk = /(?:محتاج|محتاجين|محتاجه|عايز|عايزه|عاوز|لازم)\s+(?:\S+\s+){0,4}?(?:تحويل|فلوس|مبلغ|كاش|رقم المحفظه|محفظه)|(?:حول|ابعت|ابعتلي)\s+(?:\S+\s+){0,4}?(?:فلوس|مبلغ|\d+\s*(?:جنيه|ج\.?م|الف))/i.test(text);
+    const hideIt = has('secrecy') || /(?:متكلمش|متبعتش|متقولش|متحكيش|بلاش تقول|متعرفش|سر بينا|من غير ما تقول|متبلغش)/i.test(text);
+    const newNum = /(?:الرقم ده جديد|رقمى الجديد|الرقم الجديد|غيرت رقمى|الخط ده جديد|رقم جديد|واحد صاحبك|صاحبك اللي)/i.test(text);
+    if (famClaim && transferAsk) add('family_money', 'combo', 24, 'واحد بيدّعي إنه من عيلتك وبيطلب تحويل فلوس', 'Someone claiming to be family asking for a transfer', 'اتأكد بمكالمة على الرقم القديم قبل أي تحويل.', 'Call the old number before sending anything.', []);
+    if (famClaim && transferAsk && (hideIt || newNum)) add('family_money_hide', 'combo', 26, 'طلب تحويل + كتمان أو رقم جديد: ده نمط انتحال صفة', 'Transfer request plus secrecy or a new number: impersonation pattern', 'اللي بيقولك متكلمش حد أو بيبعت من رقم جديد بيحاول يمنعك تتأكد.', 'Asking you to tell no one, or writing from a new number, is meant to stop you verifying.', []);
 
     /* 7) الأرقام: رقم أجنبي بيدّعي جهة مصرية */
     const phoneNotes = [];
@@ -7448,7 +7471,7 @@ Date: Sat, 7 Nov 2026 18:02:09 +0000`;
 
     // وزن الجهة: جهة بنكية/حكومية/دفع بتطلب تصرف أخطر
     if (isClaim && demand) {
-      const mx = Math.max(0, ...claimedUniq.map(c => KIND_RISK[c.b.kind] || 0.7), govClaim ? 1 : 0);
+      const mx = Math.max(0, ...claimedUniq.map(c => KIND_RISK[c.b.kind] || 0.7), govClaim ? 1 : 0, genericClaim ? 0.8 : 0);
       score += Math.round(8 * mx);
     }
     // علامات الأمان
@@ -11555,7 +11578,8 @@ c.lvl('الصور والوسائط',[
 ['صور متجاوبة: srcset وpicture',['srcset بيدي المتصفح أحجام مختلفة يختار الأنسب لشاشة الجهاز.','<picture> مع <source> بيختار صيغة (WebP) أو صورة مختلفة حسب الشاشة، وفيه img احتياطي.','الهدف: موبايل ياخد صورة صغيرة، وشاشة كبيرة صورة أكبر.','دايماً حط img جوه picture.'],'<picture>\n  <source srcset="img.webp" type="image/webp">\n  <img src="img.jpg" alt="وصف" width="300">\n</picture>',['آخر عنصر لازم يكون جوه picture:',['img','video','div'],'img هو الاحتياطي والأساسي.']],
 ['الصوت والفيديو',['<audio controls src="a.mp3"> و<video controls src="v.mp4" width="300">. سمة controls بتظهر أزرار التحكم.','autoplay بيتحظر عادة إلا لو الفيديو muted.','وفّر أكثر من صيغة بـ <source> وtrack للترجمة.','حجم الفيديو الكبير بيبطّأ الموقع: ضغطه أو ارفعه على منصة.'],'<video controls width="260" poster="">\n  <source src="v.mp4" type="video/mp4">\n  متصفحك لا يدعم الفيديو.\n</video>',['سمة تظهر أزرار التشغيل:',['controls','autoplay','loop'],'controls.']],
 ['تضمين محتوى خارجي iframe',['<iframe src="https://..." title="وصف"> بيعرض صفحة تانية جوه صفحتك (خرائط، فيديو يوتيوب).','لازم title للوصولية. وفعّل loading="lazy".','للأمان: sandbox بيقيّد صلاحيات المحتوى المضمّن، وبعض المواقع بتمنع التضمين.','ما تضمّنش مواقع مش موثوقة: ممكن تستخدم الفريم في تصيّد.'],'<iframe title="مثال" srcdoc="<p>أنا صفحة داخل صفحة</p>" sandbox width="260" height="80"></iframe>',['sandbox في iframe بيعمل:',['يقيّد صلاحيات المحتوى','يسرّع التحميل','يكبّر الفريم'],'sandbox = تقييد.']],
-['الأيقونة (favicon) وملخص المستوى',['favicon بتظهر في تاب المتصفح: <link rel="icon" href="favicon.ico"> أو png/svg.','تنظيم الملفات: مجلد images وحدّد اسماء واضحة بحروف صغيرة وشرطة بدل المسافات.','اختبر الصور على موبايل وبنت بطيء.','عرفت: img وalt والأبعاد وfigure وpicture وaudio وvideo وiframe.'],'<head>\n  <link rel="icon" href="favicon.svg" type="image/svg+xml">\n</head>',['تسمية ملفات الصور الأفضل:',['my-logo.png','My Logo (1).PNG','صورة جديدة.png'],'حروف صغيرة وشرطة وبدون مسافات.']]
+['الأيقونة (favicon) وملخص المستوى',['favicon بتظهر في تاب المتصفح: <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico"> أو png/svg.','تنظيم الملفات: مجلد images وحدّد اسماء واضحة بحروف صغيرة وشرطة بدل المسافات.','اختبر الصور على موبايل وبنت بطيء.','عرفت: img وalt والأبعاد وfigure وpicture وaudio وvideo وiframe.'],'<head>\n  <link rel="icon" href="favicon.svg" type="image/svg+xml">\n</head>',['تسمية ملفات الصور الأفضل:',['my-logo.png','My Logo (1).PNG','صورة جديدة.png'],'حروف صغيرة وشرطة وبدون مسافات.']]
 ],[
 ['السمة اللازمة لمسار الصورة:',['src','alt','href'],'src.'],
 ['alt="" للصورة:',['الزخرفية فقط','الأساسية','أي صورة'],'زخرفية.'],
@@ -12413,7 +12437,7 @@ function render(){
   if(view.m==='list'){
     var tab=view.tab||'sec', idxs=[]; lv.forEach(function(L,i){ if((L.track||'sec')===tab) idxs.push(i); }); var done=idxs.filter(function(i){return hasPass(i);}).length; var tn=TABN[l]||TABN.en;
     h+='<div style="display:flex;gap:.4rem;margin-bottom:.8rem">'+TRACKS.map(function(k){ return '<button class="b'+(k===tab?'':' g')+'" data-tab="'+k+'" style="flex:1">'+esc(tn[k])+'</button>'; }).join('')+'</div>';
-    h+='<h2>🎓 '+esc(F('academy'))+'</h2><p class="sub">'+esc(F('intro'))+'</p>';
+    h+='<h2>🎓 '+esc(F('academy'))+'</h2><p class="sub">'+esc(F('intro'))+'</p>'; if(window.__vgTop)h+=window.__vgTop(l);
     h+='<div class="card"><div class="sub" style="margin:0">'+esc(t.earnInfo)+'</div><div class="bd"><i style="width:'+(S.batch/PER*100)+'%"></i></div><div class="sub" style="margin:0">'+S.batch+' / '+PER+' '+esc(t.scans)+'</div></div>';
     h+='<div class="sub">'+esc(t.progress)+': '+done+' / '+idxs.length+'</div><div class="bd"><i style="width:'+(done/idxs.length*100)+'%"></i></div>';
     if(tab!=='sec'){ var seen={}; idxs.forEach(function(i){ var L=lv[i], cid=L.course; if(seen[cid]) return; seen[cid]=1; var lvls=courseOf(cid), dn=lvls.filter(function(k){return hasPass(k);}).length, st=S.started['c:'+cid];
@@ -12444,7 +12468,7 @@ function render(){
   } else if(view.m==='lesson'){
     var L=lv[view.i], ls=L.ls[view.s], last=view.s===L.ls.length-1;
     h+='<span class="tag">'+esc(tierOf(view.i))+'</span> <b>'+esc(t.level)+' '+ordinal(view.i)+'</b><h2>'+esc(L.t)+'</h2><div class="bd"><i style="width:'+((view.s+1)/L.ls.length*100)+'%"></i></div>';
-    h+='<div class="card"><div class="sub" style="margin:0">'+esc(t.lesson)+' '+(view.s+1)+' '+esc(t.of)+' '+L.ls.length+'</div><h3 style="font-size:1.1rem;font-weight:800;color:#fcd34d;margin:.3rem 0">'+fmt(ls.h)+'</h3><ul>'+ls.b.map(function(x){return '<li>'+fmt(x)+'</li>';}).join('')+'</ul>'+codeBox(ls)+sayBox(ls)+checkBox(ls)+'</div>';
+    h+='<div class="card"><div class="sub" style="margin:0">'+esc(t.lesson)+' '+(view.s+1)+' '+esc(t.of)+' '+L.ls.length+'</div><h3 style="font-size:1.1rem;font-weight:800;color:#fcd34d;margin:.3rem 0">'+fmt(ls.h)+'</h3><ul>'+ls.b.map(function(x){return '<li>'+fmt(x)+'</li>';}).join('')+'</ul>'+codeBox(ls)+sayBox(ls)+checkBox(ls)+(window.__vgLesson?window.__vgLesson(L,view.s,l):'')+'</div>';
     if(view.s>0) h+='<button class="b g" id="acPrev">'+esc(t.prev)+'</button> ';
     if(!last) h+='<button class="b" id="acNextL">'+esc(t.next)+'</button> '; else h+='<p class="sub">'+esc(t.need.replace('{n}',pm(L)).replace('{m}',L.q.length))+'</p><button class="b" id="acQuiz">'+esc(t.quiz)+'</button> ';
     h+='<button class="b g" id="acBack">'+esc(t.back)+'</button>';
@@ -12924,6 +12948,519 @@ window.__JSC_DATA={"ar": [{"id": "jsc-1", "placement": "web-2 lesson 6 (let, con
   }
   setInterval(mount, 700);
   window.__jscMount = mount;
+})();
+
+</script>
+<script id="vnShareGlue">
+(function () {
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { scope: './' }); } catch (e) {}
+  function afterCard(fn) {
+    var n = 0;
+    var iv = setInterval(function () {
+      if (window.__vn && window.__vn.handleFile) { clearInterval(iv); fn(window.__vn); }
+      else if (++n > 200) { clearInterval(iv); }
+    }, 100);
+  }
+  function dbg(m) { try { window.__vnShareDebug = m; } catch (e) {} }
+  function takeShared() {
+    dbg('start');
+    if (!('caches' in window)) { dbg('no-caches'); return; }
+    caches.open('vn-share-v1').then(function (c) {
+      return Promise.all([c.match('/__vn_shared_audio'), c.match('/__vn_shared_name')]).then(function (r) {
+        var res = r[0];
+        dbg('cache:' + (res ? 'hit' : 'miss'));
+        if (!res) return;
+        var nameRes = r[1];
+        return (nameRes ? nameRes.text() : Promise.resolve('shared-voice')).then(function (name) {
+          return res.blob().then(function (b) {
+            c.delete('/__vn_shared_audio');
+            c.delete('/__vn_shared_name');
+            var f = new File([b], name || 'shared-voice', { type: b.type || 'audio/ogg' });
+            dbg('file:' + f.size + ':' + f.type);
+            afterCard(function (v) { dbg('calling'); v.handleFile(f); });
+            try { history.replaceState({}, '', location.pathname); } catch (e) {}
+          });
+        });
+      });
+    }).catch(function (e) { dbg('err:' + (e && e.message)); });
+  }
+  /* نقطة الدخول من تطبيق أندرويد: بيبعت الصوت base64 بدل ما المستخدم يشارك عبر الشير شيت */
+  window.__vnFromNative = function (b64, type, name) {
+    try {
+      var bin = atob(b64), u8 = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      var f = new File([u8], name || 'shared-voice', { type: type || 'audio/ogg' });
+      dbg('native:' + f.size);
+      afterCard(function (v) { v.handleFile(f); });
+      return 'ok';
+    } catch (e) { dbg('native-err:' + (e && e.message)); return 'err'; }
+  };
+  if (new URLSearchParams(location.search).get('shared') === '1') takeShared();
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.vnShared) takeShared(); });
+    }
+  } catch (e) {}
+})();
+</script>
+
+
+<script id="voiceNoteCardScript">
+/* ============================================================================
+   فحص رسالة صوتية (Voice Note Scan)
+   ----------------------------------------------------------------------------
+   الفكرة: المستخدم بيرفع رسالة صوتية مشبوهة (واتساب/تيليجرام). الصوت بيتبعت
+   لمحرك التفريغ على الـ Worker (Gemini) وبيرجع نص. النص بيتحلّل على الجهاز
+   بمحرك الإشارات الموجود أصلاً (CL_MSG) — نفس اللي بيحلّل الرسايل ولقطات
+   الشاشة — فالحكم والدليل بيطلعوا بنفس شكل باقي الموقع.
+
+   اللي بيطلع من الجهاز: ملف الصوت بس، وبيتمسح بعد التحليل (الـ Worker مش
+   بيخزنه). النص بيفضل في المتصفح.
+   اللي مش بنقدر نتأكد منه بنكتبه صريح: هوية المتكلم، وكشف الصوت المولّد.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  // خدمة التفريغ: Worker مستقل (checklink-voice) عشان فحص الروابط يفضل زي ما هو
+  var ENDPOINT = 'https://checklink-voice.elmarakbyeyad.workers.dev';
+  var MAX_BYTES = 10 * 1024 * 1024;   // 10MB ≈ 10 دقايق صوت، وبعد base64 تفضل تحت حد الطلب الواحد (20MB)
+  var OK_TYPES = /^audio\//i;
+
+  var T = {
+    ar: {
+      title: 'فحص رسالة صوتية',
+      sub: 'ارفع رسالة صوتية مشبوهة، والموقع يفرّغها نص ويقول إيه اللي فيها: طلب كود، فلوس، بيانات، أو رابط.',
+      pick: 'اختار رسالة صوتية أو اسحبها هنا',
+      hint: 'MP3 · M4A · OGG · OPUS · WAV · لحد ١٠ ميجا (حوالي ١٠ دقايق)',
+      privacy: 'بموافقتك: الصوت بيخرج من جهازك ويتبعت لجوجل (Gemini) عشان يتفرّغ. في الخطة المجانية ممكن جوجل تراجع المدخلات بشرياً، فمتترفعش تسجيل فيه بيانات حساسة. الملف نفسه مش بيتخزن عندنا.',
+      working: 'جاري تفريغ الصوت...',
+      review: 'راجع النص اللي اتفرّغ وصحّحه لو فيه غلط، وبعدين اضغط تحليل',
+      analyze: 'تحليل على الجهاز',
+      manual: 'التفريغ مش شغال؟ اكتب أو الصق النص هنا وحلّله بنفس المحرك',
+      noKey: 'خدمة التفريغ مش متاحة دلوقتي (مفتاح الخدمة مش مضبوط على السيرفر). تقدر تلصق النص بنفسك وتكمّل التحليل.',
+      tooBig: 'الملف أكبر من ١٠ ميجا. اختار ملف أصغر.',
+      badType: 'الملف مش صوت. اختار MP3 أو M4A أو OGG أو OPUS أو WAV.',
+      failed: 'التفريغ فشل: ',
+      net: 'مش قادر أوصل لمحرك التفريغ. جرّب تاني أو الصق النص بنفسك.',
+      empty: 'مفيش نص في الملف. جرّب ملف تاني أو الصق النص بنفسك.',
+      transcript: 'النص اللي اتفرّغ',
+      verdict: 'الحكم العام',
+      level: ['مفيش مؤشرات قوية', 'مشبوهة', 'غالباً احتيال'],
+      head: ['مفيش مؤشرات قوية في الرسالة دي', 'خد بالك — فيها مؤشرات تستاهل الحذر', 'متثقش في الرسالة دي — فيها علامات احتيال واضحة'],
+      file: 'الملف: ',
+      signals: 'المؤشرات (دليل كل مؤشر)',
+      positives: 'مؤشرات مطمئنة',
+      entities: 'اللي طلع من الرسالة',
+      links: 'روابط',
+      phones: 'أرقام',
+      emails: 'إيميلات',
+      none: 'مفيش',
+      goals: 'الرسالة عايزة توصلك لإيه',
+      limits: 'اللي مش بنقدر نتأكد منه',
+      limitIdentity: 'هوية المتكلم: مش متاحة — مفيش قاعدة أصوات معروفة نقارن بيها',
+      limitSynth: 'كشف صوت مولّد بالذكاء الاصطناعي: مش متاح في النسخة الحالية',
+      model: 'التفريغ: ',
+      note: 'دي إشارات مش إثبات. متبعتش أي كود ولا فلوس، وكلّم الجهة على رقمها الرسمي.',
+      edit: 'تعديل النص',
+      analyzeBtnIdle: 'تحليل النص'
+    },
+    en: {
+      title: 'Voice note scan',
+      sub: 'Upload a suspicious voice note and the site transcribes it and tells you what it asks for: a code, money, data, or a link.',
+      pick: 'Choose a voice note or drop it here',
+      hint: 'MP3 · M4A · OGG · OPUS · WAV · up to 10 MB (about 10 minutes)',
+      privacy: 'With your consent: the audio leaves your device and is sent to Google (Gemini) for transcription. On the free tier Google may have inputs reviewed by humans, so do not upload a recording with sensitive data. We do not store the file.',
+      working: 'Transcribing the audio...',
+      review: 'Check the transcript, fix any mistakes, then press analyse',
+      analyze: 'Analyse on device',
+      manual: 'Transcription not working? Paste the text here and run the same engine',
+      noKey: 'Transcription is unavailable right now (the service key is not set on the server). You can paste the text yourself and continue.',
+      tooBig: 'The file is over 10 MB. Pick a smaller one.',
+      badType: 'That file is not audio. Pick MP3, M4A, OGG, OPUS or WAV.',
+      failed: 'Transcription failed: ',
+      net: 'Could not reach the transcription service. Try again or paste the text yourself.',
+      empty: 'No speech found in the file. Try another file or paste the text yourself.',
+      transcript: 'Transcript',
+      verdict: 'Overall verdict',
+      level: ['No strong signals', 'Suspicious', 'Likely a scam'],
+      head: ['No strong signals in this message', 'Careful — it shows signals worth checking', 'Do not trust this message — it shows clear scam signals'],
+      file: 'File: ',
+      signals: 'Signals (with evidence)',
+      positives: 'Reassuring signals',
+      entities: 'What was found in the message',
+      links: 'links',
+      phones: 'numbers',
+      emails: 'emails',
+      none: 'none',
+      goals: 'What the message is trying to get you to do',
+      limits: 'What we cannot check',
+      limitIdentity: 'Speaker identity: not available — there is no known voice database to compare against',
+      limitSynth: 'AI-generated voice detection: not available in this version',
+      model: 'Transcript by: ',
+      note: 'These are signals, not proof. Never send a code or money, and call the organisation on its official number.',
+      edit: 'Edit the transcript',
+      analyzeBtnIdle: 'Analyse the text'
+    }
+  };
+
+  var lg = function () { try { var l = window.CL_LANG(); return T[l] ? l : 'en'; } catch (e) { return 'en'; } };
+  var t = function () { return T[lg()]; };
+  var pick = function (o) { return lg() === 'ar' ? o.ar : o.en; };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- ستايل مخصوص بالكارد (متغيّرات الموقع نفسها، مفيش ألوان جديدة) ---------- */
+  var css = document.createElement('style');
+  css.id = 'voiceNoteStyle';
+  css.textContent = [
+    '#voiceNoteCard mark{background:rgba(251,191,36,.16);color:#ffd166;padding:0 .18rem;border-radius:3px;font-weight:600}',
+    '#voiceNoteCard .vnDrop{display:block;cursor:pointer;border:2px dashed var(--line-2);border-radius:12px;padding:1.2rem 1rem;text-align:center;background:var(--inset)}',
+    '#voiceNoteCard .vnDrop:hover{border-color:var(--accent-text)}',
+    '#voiceNoteCard .vnDrop b{display:block;font-size:.92rem;color:var(--ink)}',
+    '#voiceNoteCard .vnDrop span{display:block;font-size:.75rem;color:var(--muted);margin-top:.3rem}',
+    '#voiceNoteCard .vnBox{background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;font-size:.86rem;line-height:2;color:var(--ink)}',
+    '#voiceNoteCard .vnLbl{font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:.35rem}',
+    '#voiceNoteCard .vnVerdict{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border-radius:10px;padding:.65rem .85rem;border:1px solid}',
+    '#voiceNoteCard .vnVerdict.bad{border-color:var(--bad);background:var(--bad-soft)}',
+    '#voiceNoteCard .vnVerdict.warn{border-color:var(--warn);background:var(--warn-soft)}',
+    '#voiceNoteCard .vnVerdict.ok{border-color:var(--ok);background:var(--ok-soft)}',
+    '#voiceNoteCard .vnBadge{font-size:.72rem;font-weight:700;padding:.12rem .5rem;border-radius:4px;color:#0b1024}',
+    '#voiceNoteCard .vnVerdict.bad .vnBadge{background:var(--bad)}',
+    '#voiceNoteCard .vnVerdict.warn .vnBadge{background:var(--warn)}',
+    '#voiceNoteCard .vnVerdict.ok .vnBadge{background:var(--ok)}',
+    '#voiceNoteCard .vnScore{margin-inline-start:auto;font-weight:700;font-size:.8rem;white-space:nowrap}',
+    '#voiceNoteCard .vnChips{display:flex;gap:.4rem;flex-wrap:wrap}',
+    '#voiceNoteCard .vnChip{font-size:.72rem;padding:.12rem .5rem;border:1px solid var(--line-2);border-radius:4px;background:var(--inset);color:var(--ink-2)}',
+    '#voiceNoteCard .vnRow{display:flex;gap:.5rem;font-size:.78rem;line-height:1.9}',
+    '#voiceNoteCard .vnRow .m{font-weight:800;width:1rem;flex:none}',
+    '#voiceNoteCard .vnEv{color:var(--muted);font-size:.72rem}',
+    '#voiceNoteCard .vnNote{font-size:.75rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem}'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  /* ---------- الكارد ---------- */
+  var card = document.createElement('div');
+  card.id = 'voiceNoteCard';
+  card.className = 'glass-card p-6 sm:p-7 rounded-3xl border border-cyan-500/20 mb-8';
+  card.innerHTML = [
+    '<div class="flex items-center gap-3 mb-4">',
+    '  <div class="p-2 bg-cyan-500/10 rounded-xl text-cyan-400"><i data-lucide="audio-lines" class="w-5 h-5"></i></div>',
+    '  <div><h3 id="vnTitle" class="text-lg font-bold text-white"></h3><p id="vnSub" class="text-xs text-gray-400"></p></div>',
+    '</div>',
+    '<label id="vnDrop" class="vnDrop"><b id="vnPick"></b><span id="vnHint"></span>',
+    '  <input id="vnFile" type="file" accept="audio/*,.mp3,.m4a,.ogg,.oga,.opus,.wav,.aac,.amr,.webm" class="hidden">',
+    '</label>',
+    '<p id="vnPrivacy" class="text-[11px] text-gray-400 mt-2"></p>',
+    '<div id="vnRecWrap" class="mt-3 flex items-center gap-3 flex-wrap">',
+    '  <button id="vnRec" type="button" class="flex items-center gap-2 bg-gray-800/80 border border-cyan-500/30 text-cyan-300 font-bold px-4 py-2 rounded-xl text-sm"><i data-lucide="mic" class="w-4 h-4"></i><span id="vnRecLbl"></span></button>',
+    '  <span id="vnRecTime" class="text-xs text-gray-400"></span>',
+    '</div>',
+    '<div id="vnProg" class="hidden mt-3">',
+    '  <div id="vnProgTxt" class="text-xs text-gray-300 mb-1"></div>',
+    '  <div class="h-2 bg-gray-800 rounded-full overflow-hidden"><div id="vnBar" class="h-full bg-cyan-400" style="width:0%;transition:width .3s"></div></div>',
+    '</div>',
+    '<div id="vnReview" class="hidden mt-4">',
+    '  <div id="vnRevTxt" class="text-xs text-gray-400 mb-1"></div>',
+    '  <textarea id="vnText" rows="4" dir="auto" class="w-full bg-gray-950/80 border border-gray-700/80 p-3 rounded-2xl text-sm text-gray-100 focus:outline-none focus:border-cyan-500"></textarea>',
+    '  <button id="vnGo" type="button" class="mt-2 bg-gradient-to-r from-cyan-600 to-sky-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm"></button>',
+    '</div>',
+    '<div id="vnStatus" class="mt-3 text-xs"></div>',
+    '<div id="vnOut" class="hidden mt-5 space-y-4"></div>'
+  ].join('\n');
+  /* مكان الكارد: جنب فحص لقطة الشاشة (أقرب أداة ليه في الفكرة) لو موجود، وإلا آخر الأدوات */
+  var host = document.getElementById('extraToolsSection');
+  var anchor = document.getElementById('scanShotCard');
+  if (host && anchor && anchor.parentNode === host) host.insertBefore(card, anchor.nextSibling);
+  else if (host) host.appendChild(card);
+
+  /* ---------- نصوص الواجهة ---------- */
+  function applyLang() {
+    var x = t();
+    if (!$('vnTitle')) return;
+    $('vnTitle').textContent = x.title;
+    $('vnSub').textContent = x.sub;
+    $('vnPick').textContent = x.pick;
+    $('vnHint').textContent = x.hint;
+    $('vnPrivacy').textContent = x.privacy;
+    $('vnRevTxt').textContent = x.review;
+    $('vnGo').textContent = x.analyze;
+    applyRecText();
+    if (state.result) render();
+    if (state.statusKey) setStatus(x[state.statusKey] || '', state.statusBad);
+  }
+  var sel = document.getElementById('langSelector');
+  if (sel) sel.addEventListener('change', applyLang);
+
+  /* ---------- حالة ---------- */
+  var state = { result: null, statusKey: '', statusBad: false, file: '' };
+
+  function setStatus(msg, bad) {
+    var el = $('vnStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.style.color = bad ? 'var(--bad)' : 'var(--ok)';
+  }
+
+  /* ---------- الملف → base64 ---------- */
+  function toB64(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var s = String(fr.result || '');
+        var i = s.indexOf(',');
+        res(i >= 0 ? s.slice(i + 1) : s);
+      };
+      fr.onerror = function () { rej(new Error('read')); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function progress(pct, txt) {
+    $('vnProg').classList.remove('hidden');
+    $('vnBar').style.width = Math.max(3, Math.min(100, pct)) + '%';
+    if (txt) $('vnProgTxt').textContent = txt;
+  }
+
+  /* ---------- التفريغ على الـ Worker ---------- */
+  /* نقطة الاتصال الوحيدة بمزوّد التفريغ. تغيير المزوّد أو الخطة = تعديل الـ Worker،
+     والصفحة مش بتعرف حاجة عن المفتاح ولا الموديل. */
+  async function callTranscribe(payload) {
+    var r = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(120000)
+    });
+    try { return await r.json(); } catch (e) { return null; }
+  }
+
+  async function transcribe(file) {
+    var x = t();
+    if (file.size > MAX_BYTES) { setStatus(x.tooBig, true); return null; }
+    if (!OK_TYPES.test(file.type || '') && !/\.(mp3|m4a|ogg|oga|opus|wav|aac|amr|webm)$/i.test(file.name || '')) {
+      setStatus(x.badType, true); return null;
+    }
+    state.statusKey = ''; setStatus('');
+    state.file = (file.name || 'voice') + ' · ' + (file.size > 1048576 ? (file.size / 1048576).toFixed(1) + ' MB' : Math.round(file.size / 1024) + ' KB');
+    progress(8, x.working);
+    var b64;
+    try { b64 = await toB64(file); } catch (e) { setStatus(x.net, true); return null; }
+    progress(35, x.working);
+    var payload = { type: 'voice', mime: file.type || 'audio/mpeg', name: (file.name || 'voice').slice(0, 80), audio: b64, lang: lg() };
+    var j;
+    try { j = await callTranscribe(payload); }
+    catch (e) { $('vnProg').classList.add('hidden'); setStatus(x.net, true); return null; }
+    progress(92, x.working);
+    $('vnProg').classList.add('hidden');
+    if (!j || j.ok !== true) {
+      var code = j && j.error;
+      if (code === 'no_key') { setStatus(x.noKey, true); openReview(''); return null; }
+      if (code === 'too_big') { setStatus(x.tooBig, true); return null; }
+      if (code === 'empty') { setStatus(x.empty, true); openReview(''); return null; }
+      setStatus(x.failed + (code || (j && j.detail) || 'unknown'), true);
+      openReview('');
+      return null;
+    }
+    return j;
+  }
+
+  function openReview(text) {
+    $('vnReview').classList.remove('hidden');
+    if (text) { $('vnText').value = text; analyze(); }
+  }
+
+  /* ---------- التحليل على الجهاز (نفس محرك الرسايل) ---------- */
+  function analyze() {
+    var text = ($('vnText').value || '').trim();
+    if (!text) return;
+    if (!window.CL_MSG || typeof window.CL_MSG.analyze !== 'function') { setStatus('engine', true); return; }
+    var res;
+    try { res = window.CL_MSG.analyze(text); } catch (e) { setStatus('engine', true); return; }
+    res._text = text;
+    res._model = state.model || '';
+    state.result = res;
+    $('vnReview').classList.add('hidden');   // النص ظاهر في صندوق النتيجة، مفيش تكرار
+    render();
+  }
+
+  function openEdit() {
+    $('vnReview').classList.remove('hidden');
+    $('vnText').focus();
+  }
+
+  /* ---------- الرسم ---------- */
+  var ST = { ok: ['text-emerald-300', '✓'], warn: ['text-amber-300', '!'], bad: ['text-red-300', '✕'], na: ['text-gray-400', '–'] };
+
+  function row(st, arText, enText) {
+    return '<div class="vnRow ' + ST[st][0] + '"><span class="m">' + ST[st][1] + '</span><span>' + esc(pick({ ar: arText, en: enText })) + '</span></div>';
+  }
+
+  function highlight(text, evs) {
+    var out = esc(text);
+    var seen = {};
+    (evs || []).forEach(function (e) {
+      var s = esc(String(e || '').trim());
+      if (!s || s.length < 3 || seen[s]) return;
+      seen[s] = 1;
+      out = out.split(s).join('<mark>' + s + '</mark>');
+    });
+    return out;
+  }
+
+  function render() {
+    var x = t(), res = state.result;
+    if (!res) return;
+    var out = $('vnOut');
+    out.classList.remove('hidden');
+    var tone = res.level === 2 ? 'bad' : res.level === 1 ? 'warn' : 'ok';
+    var evAll = [];
+    res.signals.forEach(function (s) { evAll = evAll.concat(s.ev || []); });
+
+    var h = [];
+    /* الملف */
+    if (state.file) {
+      h.push('<div class="vnChips"><span class="vnChip">' + esc(x.file + state.file) + '</span></div>');
+    }
+    /* الحكم */
+    h.push('<div class="vnVerdict ' + tone + '">');
+    h.push('<span class="vnBadge">' + esc(x.level[res.level]) + '</span>');
+    h.push('<strong style="font-size:.92rem;color:var(--ink)">' + esc(x.head[res.level]) + '</strong>');
+    h.push('<span class="vnScore" style="color:var(--' + (tone === 'ok' ? 'ok' : tone) + ')">' + res.score + ' / 100</span>');
+    h.push('</div>');
+
+    /* النص */
+    h.push('<div><div class="vnLbl">' + esc(x.transcript) + '</div><div class="vnBox" dir="auto">' + highlight(res._text, evAll) + '</div></div>');
+
+    /* اللي طلع من الرسالة */
+    var ent = res.entities || { links: [], phones: [], emails: [] };
+    var chips = [];
+    chips.push(x.links + ': ' + (ent.links.length || x.none));
+    chips.push(x.phones + ': ' + (ent.phones.length || x.none));
+    chips.push(x.emails + ': ' + (ent.emails.length || x.none));
+    h.push('<div><div class="vnLbl">' + esc(x.entities) + '</div><div class="vnChips">' +
+      chips.map(function (c) { return '<span class="vnChip">' + esc(c) + '</span>'; }).join('') + '</div></div>');
+
+    /* المؤشرات */
+    var rows = [];
+    if (res._model) rows.push(row('ok', 'التفريغ: ' + res._model, 'Transcript by: ' + res._model));
+    res.signals.forEach(function (s) {
+      var st = s.w >= 25 ? 'bad' : s.w >= 10 ? 'warn' : 'warn';
+      rows.push(row(st, s.ar, s.en));
+    });
+    (res.positives || []).forEach(function (p) { rows.push(row('ok', p.ar, p.en)); });
+    rows.push(row('na', x.limitIdentity, x.limitIdentity));
+    rows.push(row('na', x.limitSynth, x.limitSynth));
+    h.push('<div><div class="vnLbl">' + esc(x.signals) + '</div>' + rows.join('') + '</div>');
+
+    /* الهدف */
+    if (res.goals && res.goals.length) {
+      h.push('<div><div class="vnLbl">' + esc(x.goals) + '</div><div class="vnBox" style="font-size:.82rem">' +
+        res.goals.map(function (g) { return '• ' + esc(pick(g)); }).join('<br>') + '</div></div>');
+    }
+
+    h.push('<button id="vnEdit" type="button" class="vnChip" style="cursor:pointer">' + esc(x.edit) + '</button>');
+    h.push('<p class="vnNote">' + esc(x.note) + '</p>');
+    out.innerHTML = h.join('');
+    if ($('vnEdit')) $('vnEdit').addEventListener('click', openEdit);
+    if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
+  }
+
+  /* ---------- ربط الأحداث ---------- */
+  function runTranscribe(f) {
+    if (!f) return;
+    state.model = '';
+    transcribe(f).then(function (j) {
+      if (!j) return;
+      state.model = j.model ? String(j.model) : '';
+      var tr = (j.transcript || '').trim();
+      if (!tr) { setStatus(t().empty, true); openReview(''); return; }
+      setStatus('');
+      $('vnReview').classList.remove('hidden');
+      $('vnText').value = tr;
+      analyze();
+    });
+  }
+
+  var input = $('vnFile');
+  if (input) input.addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    runTranscribe(f);
+  });
+  if ($('vnGo')) $('vnGo').addEventListener('click', analyze);
+  ['dragover', 'drop'].forEach(function (n) {
+    var d = $('vnDrop');
+    if (!d) return;
+    d.addEventListener(n, function (e) {
+      e.preventDefault();
+      if (n !== 'drop') return;
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!f) return;
+      runTranscribe(f);
+    });
+  });
+
+
+  /* ---------- تسجيل صوتي مباشر من الميكروفون ---------- */
+  var rec = { mr: null, chunks: [], stream: null, t0: 0, timer: null };
+  function recText() {
+    return lg() === 'ar'
+      ? { start: 'سجّل بصوتك', stop: 'إيقاف التسجيل', denied: 'محتاج إذن الميكروفون عشان تسجّل. من إعدادات المتصفح اسمح للموقع بالوصول للميكروفون.', nosupport: 'التسجيل مش متاح على المتصفح ده — ارفع ملف صوتي بدله.', rec: 'بيتسجل… ', short: 'التسجيل قصير جداً، جرّب تاني.' }
+      : { start: 'Record your voice', stop: 'Stop recording', denied: 'I need microphone permission to record. Allow microphone access for this site in your browser settings.', nosupport: 'Recording is not available in this browser — upload an audio file instead.', rec: 'Recording… ', short: 'That recording is too short, try again.' };
+  }
+  function applyRecText() {
+    var r = recText();
+    if ($('vnRecLbl')) $('vnRecLbl').textContent = rec.mr ? r.stop : r.start;
+    if ($('vnRec')) $('vnRec').className = rec.mr
+      ? 'flex items-center gap-2 bg-red-600/90 text-white font-bold px-4 py-2 rounded-xl text-sm'
+      : 'flex items-center gap-2 bg-gray-800/80 border border-cyan-500/30 text-cyan-300 font-bold px-4 py-2 rounded-xl text-sm';
+  }
+  function pickMime() {
+    var c = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'];
+    for (var i = 0; i < c.length; i++) { try { if (window.MediaRecorder && MediaRecorder.isTypeSupported(c[i])) return c[i]; } catch (e) {} }
+    return '';
+  }
+  async function toggleRec() {
+    var r = recText();
+    if (rec.mr) { try { rec.mr.stop(); } catch (e) {} return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { setStatus(r.nosupport, true); return; }
+    var stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { setStatus(r.denied, true); return; }
+    var mime = pickMime(), mr;
+    try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+    catch (e) { setStatus(r.nosupport, true); stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+    rec.stream = stream; rec.mr = mr; rec.chunks = []; rec.t0 = Date.now();
+    mr.ondataavailable = function (e) { if (e.data && e.data.size) rec.chunks.push(e.data); };
+    mr.onstop = function () {
+      var ms = Date.now() - rec.t0;
+      try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+      if (rec.timer) { clearInterval(rec.timer); rec.timer = null; }
+      rec.mr = null;
+      if ($('vnRecTime')) $('vnRecTime').textContent = '';
+      applyRecText();
+      if (ms < 1200 || !rec.chunks.length) { setStatus(r.short, true); return; }
+      var type = (mr.mimeType || mime || 'audio/webm').split(';')[0];
+      var ext = type.indexOf('mp4') >= 0 ? 'm4a' : type.indexOf('ogg') >= 0 ? 'ogg' : 'webm';
+      var blob = new Blob(rec.chunks, { type: type });
+      var f = new File([blob], 'recording.' + ext, { type: type });
+      runTranscribe(f);
+    };
+    mr.start();
+    setStatus('');
+    applyRecText();
+    if ($('vnRecTime')) {
+      rec.timer = setInterval(function () {
+        var s2 = Math.floor((Date.now() - rec.t0) / 1000);
+        $('vnRecTime').textContent = r.rec + String(Math.floor(s2 / 60)).padStart(2, '0') + ':' + String(s2 % 60).padStart(2, '0');
+      }, 250);
+    }
+  }
+  if ($('vnRec')) $('vnRec').addEventListener('click', toggleRec);
+  applyRecText();
+
+  applyLang();
+  window.__vn = { analyze: analyze, render: render, state: state, handleFile: runTranscribe, toggleRec: toggleRec };
 })();
 
 </script>

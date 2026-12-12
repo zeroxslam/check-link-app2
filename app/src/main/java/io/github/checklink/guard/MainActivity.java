@@ -50,6 +50,7 @@ public class MainActivity extends Activity {
     private SpeechRecognizer stt;
     private String pendingLang;
     private ValueCallback<Uri[]> fileCallback;
+    private String pendingAudioJs;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -224,6 +225,13 @@ public class MainActivity extends Activity {
 
     // لو جاي رابط (ضغطة أو مشاركة) نفحصه، غير كده نفتح الصفحة الرئيسية
     private void handle(Intent i) {
+        // مشاركة رسالة صوتية من واتساب أو أي تطبيق تاني: نشيل الملف ونبعته للكارد
+        if (Intent.ACTION_SEND.equals(i.getAction()) && i.getType() != null && i.getType().startsWith("audio/")) {
+            Uri au = i.getParcelableExtra(Intent.EXTRA_STREAM);
+            if (au != null && feedAudio(au)) return;
+            Toast.makeText(this, "مش قادر أقرأ الملف الصوتي ده", Toast.LENGTH_LONG).show();
+            return;
+        }
         String link = null;
         if (Intent.ACTION_VIEW.equals(i.getAction())) {
             link = i.getDataString();
@@ -296,6 +304,43 @@ public class MainActivity extends Activity {
         pendingLang = null;
         if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startListening(lang);
         else sttError("den");
+    }
+
+
+    // بيقرا الصوت اللي جاي من الشير، يحوّله base64، ويبعته للصفحة لما تكون جاهزة
+    private boolean feedAudio(Uri u) {
+        try {
+            InputStream in = getContentResolver().openInputStream(u);
+            if (in == null) return false;
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n, total = 0;
+            while ((n = in.read(buf)) > 0) {
+                total += n;
+                if (total > 8 * 1024 * 1024) { in.close(); return false; }
+                bo.write(buf, 0, n);
+            }
+            in.close();
+            String b64 = android.util.Base64.encodeToString(bo.toByteArray(), android.util.Base64.NO_WRAP);
+            String type = getContentResolver().getType(u);
+            if (type == null || !type.startsWith("audio/")) type = "audio/ogg";
+            pendingAudioJs = "__vnFromNative(" + JSONObject.quote(b64) + "," + JSONObject.quote(type) + "," + JSONObject.quote("shared-voice") + ")";
+            web.loadUrl(HOME);
+            web.postDelayed(this::flushAudio, 1200);
+            web.postDelayed(this::flushAudio, 3500);
+            web.postDelayed(this::flushAudio, 7000);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void flushAudio() {
+        final String call = pendingAudioJs;
+        if (call == null) return;
+        runOnUiThread(() -> web.evaluateJavascript(
+                "(window.__vnFromNative?(" + call + "):'wait')",
+                v -> { if (v != null && v.contains("ok")) pendingAudioJs = null; }));
     }
 
     private void js(String call) {
